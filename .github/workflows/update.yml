@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/update.yml'
       - 'update.py'
+      - 'market.py'
       - 'site/index.html'
       - 'site/data/**'
 permissions:
@@ -32,6 +33,8 @@ jobs:
           git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git fetch --no-tags origin refs/heads/main
           git checkout -B main FETCH_HEAD
+      - name: Update market and whale data
+        run: python3 market.py
       - name: Install local AI (no paid API)
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
         run: |
@@ -44,7 +47,7 @@ jobs:
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
         run: python3 update.py
       - name: Save history
-        if: steps.analyze.outcome == 'success'
+        if: success()
         run: |
           git config user.name 'btc-intelligence[bot]'
           git config user.email 'btc-intelligence[bot]@users.noreply.github.com'
