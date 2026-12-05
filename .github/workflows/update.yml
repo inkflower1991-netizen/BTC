@@ -33,7 +33,7 @@ jobs:
           git fetch --no-tags origin refs/heads/main
           git checkout -B main FETCH_HEAD
       - name: Install local AI (no paid API)
-        if: github.event_name != 'push' || hashFiles('site/data/reports/*.json') == ''
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           if ! curl -fsS http://127.0.0.1:11434/api/tags; then nohup ollama serve > /tmp/ollama.log 2>&1 & fi
@@ -41,7 +41,7 @@ jobs:
           ollama pull qwen2.5:7b
       - name: Gather and analyze
         id: analyze
-        if: github.event_name != 'push' || hashFiles('site/data/reports/*.json') == ''
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
         run: python3 update.py
       - name: Save history
         if: steps.analyze.outcome == 'success'
