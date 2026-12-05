@@ -89,12 +89,35 @@ def whale():
             return dict(btc=sum(x['btc'] for x in buckets.values()),count=sum(x['count'] for x in buckets.values()),share=round(sum(x['share'] for x in buckets.values()),2),threshold=1000,source='BitInfoCharts' if 'bitinfocharts' in url else 'ChainQuery',url=url,fetched_at=dt.datetime.now(TZ).isoformat(),data_time=None)
         except Exception as e:print('Whale source unavailable:',type(e).__name__,str(e))
     raise RuntimeError('Whale distribution unavailable')
+
+def whale_history(old,current):
+    # Same provider and threshold only. Fetch time is observation time, not block time.
+    archive=old.get('whale_history',[])
+    def add(w):
+        if not w or not w.get('fetched_at') or not w.get('btc'):return
+        row={k:w[k] for k in ('fetched_at','btc','source','threshold')}
+        if not any(x['fetched_at']==row['fetched_at'] and x['source']==row['source'] for x in archive):archive.append(row)
+    add(old.get('whale'));add(current)
+    archive.sort(key=lambda x:x['fetched_at'])
+    if not current:return archive
+    now=dt.datetime.fromisoformat(current['fetched_at']).astimezone(TZ)
+    day=now.replace(hour=0,minute=0,second=0,microsecond=0)
+    starts={'day':day,'week':day-dt.timedelta(days=day.weekday()),'month':day.replace(day=1),'year':day.replace(month=1,day=1)}
+    current['changes']={};current['baselines']={}
+    for k,start in starts.items():
+        eligible=[x for x in archive if x['source']==current['source'] and x['threshold']==current['threshold'] and dt.timedelta(0)<=start-dt.datetime.fromisoformat(x['fetched_at'])<=dt.timedelta(hours=12)]
+        base=max(eligible,key=lambda x:x['fetched_at']) if eligible else None
+        current['changes'][k]=pct(current['btc'],base['btc']) if base else None
+        current['baselines'][k]=base['fetched_at'] if base else None
+    return [x for x in archive if dt.datetime.fromisoformat(x['fetched_at'])>=now-dt.timedelta(days=400)]
+
 def run():
     old=json.loads(FILE.read_text()) if FILE.exists() else {}
     result=dict(old);errors=[]
     for key,fn in [('market',prices),('whale',whale)]:
         try:result[key]=fn()
         except Exception as e:errors.append(key);print(key,type(e).__name__,str(e))
+    result['whale_history']=whale_history(old,result.get('whale'))
     result['attempted_at']=dt.datetime.now(TZ).isoformat();result['errors']=errors
     FILE.parent.mkdir(parents=True,exist_ok=True)
     FILE.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
