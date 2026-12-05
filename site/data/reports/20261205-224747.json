@@ -16,16 +16,19 @@
           "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography",
           "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
           "published": "2026-12-02",
-          "region": "美國"
+          "region": "美國",
+          "title_zh": "美國國安局建議立即轉向後量子密碼學"
         },
         {
           "source": "Associated Press",
           "title": "Why a cybersecurity scare sent bitcoin and other cryptocurrencies down sharply",
           "url": "https://apnews.com/article/1e6abba3256a98cad39f81ef2f42677d",
           "published": "2026-12-04T20:58:56Z",
-          "region": "美國"
+          "region": "美國",
+          "title_zh": "資安疑慮為何導致比特幣與其他加密貨幣大跌"
         }
-      ]
+      ],
+      "factor": "加密安全疑慮提高市場風險溢價"
     },
     {
       "title": "BTC 急跌與槓桿清算",
@@ -42,16 +45,19 @@
           "title": "Bitcoin plunges 15% as liquidations top $2 billion",
           "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
           "published": "2026-12-03T07:21:00-05:00",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "比特幣重挫15%，清算金額突破20億美元"
         },
         {
           "source": "CoinDesk（Fidelity 轉載）",
           "title": "BTC sharp selloff and forced selling",
           "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
           "published": "2026-12-04T21:11:00-05:00",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "比特幣急跌與被迫出售"
         }
-      ]
+      ],
+      "factor": "槓桿部位被迫平倉放大賣壓"
     },
     {
       "title": "美國現貨 BTC ETF 出現大額淨流出",
@@ -68,16 +74,19 @@
           "title": "Bitcoin ETFs shed $716 million",
           "url": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-etfs-shed-716-million-as-volume-spikes-amid-largest-capitulation-day-ever-450147",
           "published": "2026-12-04T06:31:00-05:00",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "比特幣 ETF 流出7.16億美元"
         },
         {
           "source": "TFTC",
           "title": "Bitcoin ETF Flows December 2026",
           "url": "https://www.tftc.io/bitcoin-etf-flows/december-2026",
           "published": "2026-12-05",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "2026年12月比特幣 ETF 資金流向"
         }
-      ]
+      ],
+      "factor": "機構投資渠道持續資金撤出"
     },
     {
       "title": "OpenAI 密碼學突破傳聞未獲證實",
@@ -94,16 +103,19 @@
           "title": "BTC sharp selloff and forced selling",
           "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
           "published": "2026-12-04T21:11:00-05:00",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "比特幣急跌與被迫出售"
         },
         {
           "source": "Blocksignal",
           "title": "Daily Crypto Briefing",
           "url": "https://blog.blocksignal.org/daily-crypto-briefing-2026-12-05/",
           "published": "2026-12-05",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "加密貨幣每日簡報"
         }
-      ]
+      ],
+      "factor": "未證實技術傳聞造成短線恐慌"
     },
     {
       "title": "NIST 維持對後量子密碼標準信心",
@@ -120,9 +132,11 @@
           "title": "NIST Statement on Implications of Recent Research on Cryptographic Security",
           "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
           "published": "2026-12-03",
-          "region": "美國"
+          "region": "美國",
+          "title_zh": "美國國家標準與技術研究院就近期密碼安全研究影響發表聲明"
         }
-      ]
+      ],
+      "factor": "官方維持後量子密碼標準信心"
     },
     {
       "title": "企業 BTC 抵押融資面臨壓力",
@@ -139,9 +153,11 @@
           "title": "BTC sharp selloff and forced selling",
           "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
           "published": "2026-12-04T21:11:00-05:00",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "比特幣急跌與被迫出售"
         }
-      ]
+      ],
+      "factor": "抵押品價格下跌增加企業強制出售風險"
     },
     {
       "title": "比特幣開發者推動抗量子技術提案",
@@ -158,16 +174,19 @@
           "title": "Live updates: Bitcoin and post-quantum work",
           "url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto?term=organic",
           "published": "2026-12-03",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "即時更新：比特幣與後量子技術研究"
         },
         {
           "source": "Blocksignal",
           "title": "Daily Crypto Briefing",
           "url": "https://blog.blocksignal.org/daily-crypto-briefing-2026-12-05/",
           "published": "2026-12-05",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "加密貨幣每日簡報"
         }
-      ]
+      ],
+      "factor": "抗量子技術研發提升長期網路韌性"
     },
     {
       "title": "日本 Metaplanet 可能出售部分 BTC",
@@ -184,9 +203,11 @@
           "title": "BTC sharp selloff and forced selling",
           "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
           "published": "2026-12-04T21:11:00-05:00",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "比特幣急跌與被迫出售"
         }
-      ]
+      ],
+      "factor": "企業可能減持造成額外供給壓力"
     },
     {
       "title": "OKX 提議投入抗量子安全基金",
@@ -203,9 +224,11 @@
           "title": "OKX’s Star Xu commits $10M+ to post-quantum fund",
           "url": "https://unfolded.io/wire?story=CdX9MwcD1A",
           "published": "2026-12-05T08:42:00Z",
-          "region": "全球"
+          "region": "全球",
+          "title_zh": "OKX 徐明星承諾投入至少1,000萬美元於後量子基金"
         }
-      ]
+      ],
+      "factor": "交易所資助長期安全技術研究"
     },
     {
       "title": "美國就業數據轉弱與利率不確定性",
@@ -222,9 +245,11 @@
           "title": "Employment Situation Summary – November 2026",
           "url": "https://www.bls.gov/news.release/empsit.nr0.htm?zd_campaign=3828&zd_source=hrt&zd_term=hanigoldstein",
           "published": "2026-12-04",
-          "region": "美國"
+          "region": "美國",
+          "title_zh": "2026年11月就業情勢摘要"
         }
-      ]
+      ],
+      "factor": "就業轉弱與貨幣政策方向不明"
     }
   ],
   "source_count": 11,
