@@ -1,38 +1,38 @@
 {
   "market": {
-    "price": 42235.4,
-    "updated_at": "2026-12-06T00:07:17.874000+08:00",
+    "price": 42180.6,
+    "updated_at": "2026-12-06T00:10:17.472000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": -0.07,
-      "week": -29.59,
-      "month": -28.29,
-      "year": -51.98
+      "day": -0.2,
+      "week": -29.68,
+      "month": -28.39,
+      "year": -52.04
     },
     "signals": {
       "1H": {
         "direction": "偏空",
-        "momentum": -1.27,
-        "ma_gap": -0.75,
+        "momentum": -1.07,
+        "ma_gap": -0.79,
         "ma": 12
       },
       "1D": {
         "direction": "偏空",
-        "momentum": -17.39,
-        "ma_gap": -7.22,
+        "momentum": -17.68,
+        "ma_gap": -7.28,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -44.46,
-        "ma_gap": -33.51,
+        "momentum": -44.53,
+        "ma_gap": -33.59,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -53.31,
-        "ma_gap": -40.5,
+        "momentum": -53.37,
+        "ma_gap": -40.57,
         "ma": 200
       }
     }
@@ -44,7 +44,7 @@
     "threshold": 1000,
     "source": "BitInfoCharts",
     "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
-    "fetched_at": "2026-12-06T00:07:19.683126+08:00",
+    "fetched_at": "2026-12-06T00:10:19.367260+08:00",
     "data_time": null,
     "changes": {
       "day": 0.04,
@@ -71,7 +71,7 @@
       "year": null
     }
   },
-  "attempted_at": "2026-12-06T00:07:19.824652+08:00",
+  "attempted_at": "2026-12-06T00:10:19.469052+08:00",
   "errors": [
     "whale_history"
   ],
@@ -96,6 +96,12 @@
     },
     {
       "fetched_at": "2026-12-06T00:07:19.683126+08:00",
+      "btc": 7335490.0,
+      "source": "BitInfoCharts",
+      "threshold": 1000
+    },
+    {
+      "fetched_at": "2026-12-06T00:10:19.367260+08:00",
       "btc": 7335490.0,
       "source": "BitInfoCharts",
       "threshold": 1000
