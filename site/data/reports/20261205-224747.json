@@ -1,0 +1,232 @@
+{
+  "updated_at": "2026-12-05T22:47:47+08:00",
+  "items": [
+    {
+      "title": "美國國安局敦促加速抗量子加密遷移",
+      "event_time": "12/02（美國日期）",
+      "summary": "NSA 發布安全升級公告，但未指稱 BTC 已被破解。",
+      "impact": "安全疑慮可能提高風險溢價，尚無證據表明 BTC 私鑰已可被大規模破解。",
+      "direction": "利空",
+      "stars": 5,
+      "horizon": "中期",
+      "confidence": "官方公告與媒體報導",
+      "sources": [
+        {
+          "source": "NSA",
+          "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "published": "2026-12-02",
+          "region": "美國"
+        },
+        {
+          "source": "Associated Press",
+          "title": "Why a cybersecurity scare sent bitcoin and other cryptocurrencies down sharply",
+          "url": "https://apnews.com/article/1e6abba3256a98cad39f81ef2f42677d",
+          "published": "2026-12-04T20:58:56Z",
+          "region": "美國"
+        }
+      ]
+    },
+    {
+      "title": "BTC 急跌與槓桿清算",
+      "event_time": "12/03–05",
+      "summary": "The Block 12/03 報導全市場合約清算超過 20 億美元；其後跌勢仍持續。",
+      "impact": "被迫平倉可能加劇短線波動，清算金額並非即時統計。",
+      "direction": "利空",
+      "stars": 5,
+      "horizon": "短期",
+      "confidence": "多媒體報導",
+      "sources": [
+        {
+          "source": "The Block",
+          "title": "Bitcoin plunges 15% as liquidations top $2 billion",
+          "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
+          "published": "2026-12-03T07:21:00-05:00",
+          "region": "全球"
+        },
+        {
+          "source": "CoinDesk（Fidelity 轉載）",
+          "title": "BTC sharp selloff and forced selling",
+          "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
+          "published": "2026-12-04T21:11:00-05:00",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "美國現貨 BTC ETF 出現大額淨流出",
+      "event_time": "12/03–04",
+      "summary": "The Block 報導 12/03 約 7.16 億美元淨流出，12/04 仍有撤資報導。",
+      "impact": "機構投資渠道賣壓持續，但需等待後續交易日確認趨勢。",
+      "direction": "利空",
+      "stars": 5,
+      "horizon": "中期",
+      "confidence": "媒體及資金流資料",
+      "sources": [
+        {
+          "source": "The Block",
+          "title": "Bitcoin ETFs shed $716 million",
+          "url": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-etfs-shed-716-million-as-volume-spikes-amid-largest-capitulation-day-ever-450147",
+          "published": "2026-12-04T06:31:00-05:00",
+          "region": "全球"
+        },
+        {
+          "source": "TFTC",
+          "title": "Bitcoin ETF Flows December 2026",
+          "url": "https://www.tftc.io/bitcoin-etf-flows/december-2026",
+          "published": "2026-12-05",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 密碼學突破傳聞未獲證實",
+      "event_time": "12/04（美國日期）",
+      "summary": "社群流傳 P=BQP 突破說法，報導指出缺乏證據且有研究人員否認。",
+      "impact": "傳聞可能擴大短線恐慌，不應視為已證實的技術突破。",
+      "direction": "未確定",
+      "stars": 5,
+      "horizon": "短期",
+      "confidence": "未證實傳聞；媒體報導",
+      "sources": [
+        {
+          "source": "CoinDesk（Fidelity 轉載）",
+          "title": "BTC sharp selloff and forced selling",
+          "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
+          "published": "2026-12-04T21:11:00-05:00",
+          "region": "全球"
+        },
+        {
+          "source": "Blocksignal",
+          "title": "Daily Crypto Briefing",
+          "url": "https://blog.blocksignal.org/daily-crypto-briefing-2026-12-05/",
+          "published": "2026-12-05",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "NIST 維持對後量子密碼標準信心",
+      "event_time": "12/03",
+      "summary": "NIST 評估近期研究後仍認為既有後量子標準可靠，並建議優先升級高風險應用。",
+      "impact": "有助降低全面性加密失效的恐慌，但不代表 BTC 已完成相關升級。",
+      "direction": "利多",
+      "stars": 4,
+      "horizon": "中期",
+      "confidence": "官方聲明",
+      "sources": [
+        {
+          "source": "NIST",
+          "title": "NIST Statement on Implications of Recent Research on Cryptographic Security",
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+          "published": "2026-12-03",
+          "region": "美國"
+        }
+      ]
+    },
+    {
+      "title": "企業 BTC 抵押融資面臨壓力",
+      "event_time": "12/04–05",
+      "summary": "CoinDesk 轉述 Reuters 報導，Trump Media 的 Blockchain.com 貸款面臨追加保證金要求。",
+      "impact": "若抵押品價值繼續下跌，可能增加企業被迫出售資產的風險。",
+      "direction": "利空",
+      "stars": 4,
+      "horizon": "中期",
+      "confidence": "媒體轉述；未獨立核對貸款文件",
+      "sources": [
+        {
+          "source": "CoinDesk（Fidelity 轉載）",
+          "title": "BTC sharp selloff and forced selling",
+          "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
+          "published": "2026-12-04T21:11:00-05:00",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "比特幣開發者推動抗量子技術提案",
+      "event_time": "12/03–04",
+      "summary": "媒體報導開發者將抗量子簽章列為優先工作，目標於 2027 年初提出草案。",
+      "impact": "有利長期網路韌性；提案不等同已完成主網升級。",
+      "direction": "利多",
+      "stars": 4,
+      "horizon": "長期",
+      "confidence": "媒體報導",
+      "sources": [
+        {
+          "source": "CoinDesk",
+          "title": "Live updates: Bitcoin and post-quantum work",
+          "url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto?term=organic",
+          "published": "2026-12-03",
+          "region": "全球"
+        },
+        {
+          "source": "Blocksignal",
+          "title": "Daily Crypto Briefing",
+          "url": "https://blog.blocksignal.org/daily-crypto-briefing-2026-12-05/",
+          "published": "2026-12-05",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "日本 Metaplanet 可能出售部分 BTC",
+      "event_time": "12/04",
+      "summary": "CoinDesk 報導 Metaplanet 可能出售約 15% 的持幣並放棄原年底持幣目標。",
+      "impact": "潛在新增賣壓，尚不能視為已出售。",
+      "direction": "利空",
+      "stars": 4,
+      "horizon": "中期",
+      "confidence": "媒體報導；未核對公司原始公告",
+      "sources": [
+        {
+          "source": "CoinDesk（Fidelity 轉載）",
+          "title": "BTC sharp selloff and forced selling",
+          "url": "https://www.fidelity.com/news/article/international/202612042111COINDESKCRYPTONW_2ee0c6f9-85fe-4620-b7b7-254c214f3fbb",
+          "published": "2026-12-04T21:11:00-05:00",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "OKX 提議投入抗量子安全基金",
+      "event_time": "12/05",
+      "summary": "新聞快訊稱 OKX 執行長承諾投入至少 1,000 萬美元並邀請同業參與。",
+      "impact": "有利產業長期安全研究，資金承諾不等於技術已部署。",
+      "direction": "利多",
+      "stars": 3,
+      "horizon": "長期",
+      "confidence": "快訊來源；待官方文件佐證",
+      "sources": [
+        {
+          "source": "unfolded",
+          "title": "OKX’s Star Xu commits $10M+ to post-quantum fund",
+          "url": "https://unfolded.io/wire?story=CdX9MwcD1A",
+          "published": "2026-12-05T08:42:00Z",
+          "region": "全球"
+        }
+      ]
+    },
+    {
+      "title": "美國就業數據轉弱與利率不確定性",
+      "event_time": "12/04",
+      "summary": "BLS 公布 11 月失業率 4.0%，非農就業基本持平。",
+      "impact": "貨幣政策預期可能變化，對 BTC 的方向仍取決於利率與風險情緒。",
+      "direction": "未確定",
+      "stars": 3,
+      "horizon": "中期",
+      "confidence": "官方統計",
+      "sources": [
+        {
+          "source": "BLS",
+          "title": "Employment Situation Summary – November 2026",
+          "url": "https://www.bls.gov/news.release/empsit.nr0.htm?zd_campaign=3828&zd_source=hrt&zd_term=hanigoldstein",
+          "published": "2026-12-04",
+          "region": "美國"
+        }
+      ]
+    }
+  ],
+  "source_count": 11,
+  "method": "首次 ChatGPT 搜尋與整理；來源證據層級個別標示。非自動模型運行結果。"
+}
