@@ -1,0 +1,45 @@
+name: BTC market update
+on:
+  schedule:
+    - cron: '0 0,6,12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'market.py'
+      - '.github/workflows/market.yml'
+permissions:
+  contents: write
+concurrency:
+  group: btc-market
+  cancel-in-progress: false
+jobs:
+  market:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch latest main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git fetch --no-tags origin refs/heads/main
+          git checkout -B main FETCH_HEAD
+      - name: Update market and whale history
+        run: python3 market.py
+      - name: Save market data
+        run: |
+          git config user.name 'btc-intelligence[bot]'
+          git config user.email 'btc-intelligence[bot]@users.noreply.github.com'
+          git add site/data/market.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update BTC market data'
+            for n in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:refs/heads/main; then exit 0; fi
+            done
+            exit 1
+          fi
