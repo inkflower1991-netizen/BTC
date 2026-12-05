@@ -42,10 +42,16 @@ jobs:
           if ! curl -fsS http://127.0.0.1:11434/api/tags; then nohup ollama serve > /tmp/ollama.log 2>&1 & fi
           for n in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
           ollama pull qwen2.5:7b
+          python3 -m pip install --user opencc-python-reimplemented==0.1.7
       - name: Gather and analyze
         id: analyze
+        continue-on-error: true
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
-        run: python3 update.py
+        run: |
+          python3 update.py
+      - name: Record incomplete news update
+        if: steps.analyze.outcome == 'failure'
+        run: echo 'News update did not yield ten validated events; retained last complete report.' >> "$GITHUB_STEP_SUMMARY"
       - name: Save history
         if: success()
         run: |
