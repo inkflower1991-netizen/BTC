@@ -1,38 +1,38 @@
 {
   "market": {
-    "price": 42578.0,
-    "updated_at": "2026-12-05T23:35:32.874000+08:00",
+    "price": 42443.7,
+    "updated_at": "2026-12-05T23:40:26.475000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": -16.75,
-      "week": -29.02,
-      "month": -27.71,
-      "year": -51.59
+      "day": -17.02,
+      "week": -29.24,
+      "month": -27.94,
+      "year": -51.74
     },
     "signals": {
       "1H": {
         "direction": "偏空",
-        "momentum": -1.58,
-        "ma_gap": -0.57,
+        "momentum": -1.1,
+        "ma_gap": -0.8,
         "ma": 12
       },
       "1D": {
         "direction": "偏空",
-        "momentum": -16.43,
-        "ma_gap": -6.84,
+        "momentum": -16.92,
+        "ma_gap": -7.08,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -46.98,
-        "ma_gap": -34.13,
+        "momentum": -47.14,
+        "ma_gap": -34.34,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -54.2,
-        "ma_gap": -40.16,
+        "momentum": -54.35,
+        "ma_gap": -40.35,
         "ma": 200
       }
     }
@@ -44,9 +44,9 @@
     "threshold": 1000,
     "source": "BitInfoCharts",
     "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
-    "fetched_at": "2026-12-05T23:35:34.288275+08:00",
+    "fetched_at": "2026-12-05T23:40:28.961057+08:00",
     "data_time": null
   },
-  "attempted_at": "2026-12-05T23:35:34.288316+08:00",
+  "attempted_at": "2026-12-05T23:40:28.961083+08:00",
   "errors": []
 }
