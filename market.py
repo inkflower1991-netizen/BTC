@@ -189,10 +189,19 @@ def bge_table(url):
         return float(s)
     rows={}
     for row in parser.rows:
-        if len(row)<9:continue
-        key=row[0].strip().lower()
-        if key in ('whale','humpback','total'):
-            rows[key]=[num(x) for x in row[2:9]]
+        if not row:continue
+        m=re.search(r'\b(whale|humpback|total)\b',row[0],re.I)
+        if not m:continue
+        key=m[1].lower()
+        # Accept category/description as separate cells or a single merged cell.
+        vals=[]
+        for cell in row[1:]:
+            try:vals.append(num(cell))
+            except ValueError:continue
+        if key=='total' and vals:rows[key]=vals
+        elif len(vals)>=7:rows[key]=vals[:7]
+        else:print('Unparsed BGeometrics row:',row[:12])
+    print('BGeometrics parsed categories:',list(rows))
     if not {'whale','humpback','total'}.issubset(rows):raise ValueError('Incomplete distribution table')
     return date,rows
 def bge_whale():
