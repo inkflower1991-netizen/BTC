@@ -39,7 +39,7 @@ def prices():
     if not math.isfinite(p) or p<=0 or abs((dt.datetime.now(TZ)-now).total_seconds())>1800:raise ValueError('Invalid or stale ticker')
     day=now.replace(hour=0,minute=0,second=0,microsecond=0);week=day-dt.timedelta(days=day.weekday());month=day.replace(day=1);year=day.replace(month=1,day=1)
     daily=candles('1D',380);five=candles('5m',300)
-    changes={}
+    changes={};base_prices={};delta_prices={}
     for key,target in [('day',day),('week',week),('month',month),('year',year)]:
         b=at_open(daily,target)
         if b is None and key=='day':
@@ -47,12 +47,14 @@ def prices():
             current=okx('candles',instId='BTC-USDT',bar='1D',limit=5)
             b=next((float(x[1]) for x in current if int(x[0])==int(target.timestamp()*1000)),None)
         changes[key]=pct(p,b) if b else None
+        base_prices[key]=b if b else None
+        delta_prices[key]=round(p-b,8) if b else None
     signals={
         '1H':signal(p,five,now-dt.timedelta(hours=1),12,300000),
         '1D':signal(p,five,now-dt.timedelta(days=1),288,300000),
         '1M':signal(p,daily,day-dt.timedelta(days=30),30,0),
         '1Y':signal(p,daily,day-dt.timedelta(days=365),200,0)}
-    return dict(price=p,updated_at=now.isoformat(),symbol='BTC/USDT 現貨',source='OKX',changes=changes,signals=signals)
+    return dict(price=p,updated_at=now.isoformat(),symbol='BTC/USDT 現貨',source='OKX',changes=changes,base_prices=base_prices,delta_prices=delta_prices,signals=signals)
 class Tables(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.rows=[];self.row=None;self.cell=None
     def handle_starttag(self,tag,attrs):
