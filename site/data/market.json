@@ -1,38 +1,38 @@
 {
   "market": {
-    "price": 42136.5,
-    "updated_at": "2026-12-06T00:06:22.173000+08:00",
+    "price": 42235.4,
+    "updated_at": "2026-12-06T00:07:17.874000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": -0.3,
-      "week": -29.75,
-      "month": -28.46,
-      "year": -52.09
+      "day": -0.07,
+      "week": -29.59,
+      "month": -28.29,
+      "year": -51.98
     },
     "signals": {
       "1H": {
         "direction": "偏空",
-        "momentum": -1.5,
-        "ma_gap": -0.98,
+        "momentum": -1.27,
+        "ma_gap": -0.75,
         "ma": 12
       },
       "1D": {
         "direction": "偏空",
-        "momentum": -17.58,
-        "ma_gap": -7.44,
+        "momentum": -17.39,
+        "ma_gap": -7.22,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -44.59,
-        "ma_gap": -33.66,
+        "momentum": -44.46,
+        "ma_gap": -33.51,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -53.42,
-        "ma_gap": -40.64,
+        "momentum": -53.31,
+        "ma_gap": -40.5,
         "ma": 200
       }
     }
@@ -44,7 +44,7 @@
     "threshold": 1000,
     "source": "BitInfoCharts",
     "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
-    "fetched_at": "2026-12-06T00:06:23.831177+08:00",
+    "fetched_at": "2026-12-06T00:07:19.683126+08:00",
     "data_time": null,
     "changes": {
       "day": 0.04,
@@ -71,7 +71,7 @@
       "year": null
     }
   },
-  "attempted_at": "2026-12-06T00:06:23.868223+08:00",
+  "attempted_at": "2026-12-06T00:07:19.824652+08:00",
   "errors": [
     "whale_history"
   ],
@@ -90,6 +90,12 @@
     },
     {
       "fetched_at": "2026-12-06T00:06:23.831177+08:00",
+      "btc": 7335490.0,
+      "source": "BitInfoCharts",
+      "threshold": 1000
+    },
+    {
+      "fetched_at": "2026-12-06T00:07:19.683126+08:00",
       "btc": 7335490.0,
       "source": "BitInfoCharts",
       "threshold": 1000
