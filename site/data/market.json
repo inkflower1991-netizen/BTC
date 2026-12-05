@@ -1,52 +1,78 @@
 {
   "market": {
-    "price": 42604.4,
-    "updated_at": "2026-12-05T23:41:03.779000+08:00",
+    "price": 42230.9,
+    "updated_at": "2026-12-05T23:59:31.872000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": -16.7,
-      "week": -28.97,
-      "month": -27.67,
-      "year": -51.56
+      "day": -17.43,
+      "week": -29.6,
+      "month": -28.3,
+      "year": -51.98
     },
     "signals": {
       "1H": {
         "direction": "偏空",
-        "momentum": -0.73,
-        "ma_gap": -0.43,
+        "momentum": -1.58,
+        "ma_gap": -1.0,
         "ma": 12
       },
       "1D": {
         "direction": "偏空",
-        "momentum": -16.61,
-        "ma_gap": -6.72,
+        "momentum": -17.68,
+        "ma_gap": -7.36,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -46.94,
-        "ma_gap": -34.09,
+        "momentum": -47.41,
+        "ma_gap": -34.67,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -54.17,
-        "ma_gap": -40.12,
+        "momentum": -54.58,
+        "ma_gap": -40.65,
         "ma": 200
       }
     }
   },
   "whale": {
-    "btc": 7332543.0,
-    "count": 2012,
-    "share": 36.45,
+    "btc": 7224370.0,
+    "count": 1998,
+    "share": 35.92,
     "threshold": 1000,
-    "source": "BitInfoCharts",
-    "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
-    "fetched_at": "2026-12-05T23:41:05.410728+08:00",
-    "data_time": null
+    "source": "ChainQuery",
+    "url": "https://chainquery.com/reports/distribution",
+    "fetched_at": "2026-12-05T23:59:33.685275+08:00",
+    "data_time": null,
+    "changes": {
+      "day": null,
+      "week": null,
+      "month": null,
+      "year": null
+    },
+    "baselines": {
+      "day": null,
+      "week": null,
+      "month": null,
+      "year": null
+    }
   },
-  "attempted_at": "2026-12-05T23:41:05.410756+08:00",
-  "errors": []
+  "attempted_at": "2026-12-05T23:59:33.685343+08:00",
+  "errors": [],
+  "whale_history": [
+    {
+      "fetched_at": "2026-12-05T23:41:05.410728+08:00",
+      "btc": 7332543.0,
+      "source": "BitInfoCharts",
+      "threshold": 1000
+    },
+    {
+      "fetched_at": "2026-12-05T23:59:33.685275+08:00",
+      "btc": 7224370.0,
+      "source": "ChainQuery",
+      "threshold": 1000
+    }
+  ]
 }
