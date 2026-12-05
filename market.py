@@ -90,34 +90,109 @@ def whale():
         except Exception as e:print('Whale source unavailable:',type(e).__name__,str(e))
     raise RuntimeError('Whale distribution unavailable')
 
-def whale_history(old,current):
-    # Same provider and threshold only. Fetch time is observation time, not block time.
-    archive=old.get('whale_history',[])
+HISTORY_URL='https://bitinfocharts.com/bitcoin-distribution-history.html'
+class HistoryTables(Tables):
+    def __init__(self):
+        super().__init__();self.date=None;self.dated=[];self.skip=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ('script','style'):self.skip+=1
+        super().handle_starttag(tag,attrs)
+    def handle_data(self,data):
+        if not self.skip:
+            m=re.fullmatch(r'\s*(20\d\d-\d\d-\d\d)\s*',data)
+            if m:self.date=m.group(1)
+        super().handle_data(data)
+    def handle_endtag(self,tag):
+        if tag=='tr' and self.row is not None:
+            if self.date:self.dated.append((self.date,list(self.row)))
+        super().handle_endtag(tag)
+        if tag in ('script','style') and self.skip:self.skip-=1
+def historical_whales():
+    parser=HistoryTables()
+    parser.feed(fetch(HISTORY_URL).decode('utf-8',errors='replace'))
+    grouped={}
+    for date,row in parser.dated:
+        if len(row)<6:continue
+        try:
+            match=re.fullmatch(r'[\[(]?\s*([\d,]+)\s*[-–—]\s*([\d,]+)\s*[\])]?',row[0])
+            if not match:continue
+            lo,hi=[int(x.replace(',','')) for x in match.groups()]
+            if lo not in (1000,10000,100000,1000000) or hi!=lo*10:continue
+            count=int(row[1].replace(',','').strip())
+            value=re.fullmatch(r'([\d,.]+)\s*BTC',row[3],re.I)
+            share=re.search(r'([\d.]+)%',row[5])
+            if not value or not share:continue
+            btc=float(value.group(1).replace(',',''))
+            if not count*lo<=btc<=count*hi:continue
+            grouped.setdefault(date,{})[lo]=(btc,count,float(share.group(1)))
+        except (ValueError,TypeError):continue
+    out=[]
+    for date,buckets in grouped.items():
+        if not {1000,10000,100000}.issubset(buckets):continue
+        out.append(dict(date=date,btc=sum(x[0] for x in buckets.values()),count=sum(x[1] for x in buckets.values()),share=round(sum(x[2] for x in buckets.values()),2),source='BitInfoCharts',threshold=1000,url=HISTORY_URL))
+    if not out:raise ValueError('No dated complete distribution tables')
+    return sorted(out,key=lambda x:x['date'])
+def whale_history(old,current,dated):
+    archive=list(old.get('whale_history',[]))
     def add(w):
         if not w or not w.get('fetched_at') or not w.get('btc'):return
         row={k:w[k] for k in ('fetched_at','btc','source','threshold')}
+        if w.get('data_time'):row['data_time']=w['data_time']
         if not any(x['fetched_at']==row['fetched_at'] and x['source']==row['source'] for x in archive):archive.append(row)
     add(old.get('whale'));add(current)
     archive.sort(key=lambda x:x['fetched_at'])
     if not current:return archive
     now=dt.datetime.fromisoformat(current['fetched_at']).astimezone(TZ)
-    day=now.replace(hour=0,minute=0,second=0,microsecond=0)
+    # Dated provider snapshots have no intraday timestamp. Compare to the
+    # previous calendar date for each period, and label exact baseline date.
+    day=dt.date.fromisoformat(current['data_time']) if current.get('data_time') else now.date()
     starts={'day':day,'week':day-dt.timedelta(days=day.weekday()),'month':day.replace(day=1),'year':day.replace(month=1,day=1)}
-    current['changes']={};current['baselines']={}
+    tolerances={'day':1,'week':3,'month':3,'year':7}
+    current['changes']={};current['baselines']={};current['baseline_btc']={};current['baseline_method']={}
     for k,start in starts.items():
-        eligible=[x for x in archive if x['source']==current['source'] and x['threshold']==current['threshold'] and dt.timedelta(0)<=start-dt.datetime.fromisoformat(x['fetched_at'])<=dt.timedelta(hours=12)]
-        base=max(eligible,key=lambda x:x['fetched_at']) if eligible else None
-        current['changes'][k]=pct(current['btc'],base['btc']) if base else None
-        current['baselines'][k]=base['fetched_at'] if base else None
+        target=start-dt.timedelta(days=1)
+        # Never mix providers. A dated snapshot is preferred over an undated
+        # observation; permit an earlier date only within the stated tolerance.
+        options=[x for x in dated if x['source']==current['source'] and x['threshold']==current['threshold'] and 0<=(target-dt.date.fromisoformat(x['date'])).days<=tolerances[k]]
+        base=max(options,key=lambda x:x['date']) if options else None
+        if base:
+            current['changes'][k]=pct(current['btc'],base['btc'])
+            current['baselines'][k]=base['date']
+            current['baseline_btc'][k]=base['btc']
+            current['baseline_method'][k]='歷史日快照'
+            continue
+        start_time=dt.datetime.combine(start,dt.time.min,TZ)
+        eligible=[x for x in archive if x['source']==current['source'] and x['threshold']==current['threshold'] and not x.get('data_time') and dt.timedelta(0)<=start_time-dt.datetime.fromisoformat(x['fetched_at'])<=dt.timedelta(hours=12)]
+        obs=max(eligible,key=lambda x:x['fetched_at']) if eligible and not current.get('data_time') else None
+        current['changes'][k]=pct(current['btc'],obs['btc']) if obs else None
+        current['baselines'][k]=obs['fetched_at'] if obs else None
+        current['baseline_btc'][k]=obs['btc'] if obs else None
+        current['baseline_method'][k]='站內擷取值' if obs else None
     return [x for x in archive if dt.datetime.fromisoformat(x['fetched_at'])>=now-dt.timedelta(days=400)]
-
 def run():
     old=json.loads(FILE.read_text()) if FILE.exists() else {}
     result=dict(old);errors=[]
     for key,fn in [('market',prices),('whale',whale)]:
         try:result[key]=fn()
         except Exception as e:errors.append(key);print(key,type(e).__name__,str(e))
-    result['whale_history']=whale_history(old,result.get('whale'))
+    dated={x['date']:x for x in old.get('whale_daily_history',[])}
+    try:
+        fresh=historical_whales()
+        dated.update({x['date']:x for x in fresh})
+        print('Historical whale distribution dates:',[x['date'] for x in fresh])
+    except Exception as e:
+        errors.append('whale_history');print('Historical whale source unavailable:',type(e).__name__,str(e))
+    today=dt.datetime.now(TZ).date()
+    series=sorted((x for x in dated.values() if 0<=(today-dt.date.fromisoformat(x['date'])).days<=400),key=lambda x:x['date'])
+    # If live provider falls back to another source, use the latest dated
+    # BitInfoCharts record when fresh enough, for a consistent comparison.
+    if series and (not result.get('whale') or result['whale']['source']!='BitInfoCharts' or 'whale' in errors):
+        latest=series[-1]
+        if (today-dt.date.fromisoformat(latest['date'])).days<=2:
+            result['whale']={k:latest[k] for k in ('btc','count','share','source','threshold','url')}
+            result['whale'].update(data_time=latest['date'],fetched_at=dt.datetime.now(TZ).isoformat())
+    result['whale_daily_history']=series
+    result['whale_history']=whale_history(old,result.get('whale'),series)
     result['attempted_at']=dt.datetime.now(TZ).isoformat();result['errors']=errors
     FILE.parent.mkdir(parents=True,exist_ok=True)
     FILE.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
