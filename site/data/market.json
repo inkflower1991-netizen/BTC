@@ -1,0 +1,52 @@
+{
+  "market": {
+    "price": 42773.9,
+    "updated_at": "2026-12-05T23:34:49.977000+08:00",
+    "symbol": "BTC/USDT 現貨",
+    "source": "OKX",
+    "changes": {
+      "day": -16.37,
+      "week": -28.69,
+      "month": -27.38,
+      "year": -51.36
+    },
+    "signals": {
+      "1H": {
+        "direction": "偏空",
+        "momentum": -1.83,
+        "ma_gap": -0.22,
+        "ma": 12
+      },
+      "1D": {
+        "direction": "偏空",
+        "momentum": -15.97,
+        "ma_gap": -6.47,
+        "ma": 288
+      },
+      "1M": {
+        "direction": "偏空",
+        "momentum": -46.73,
+        "ma_gap": -33.83,
+        "ma": 30
+      },
+      "1Y": {
+        "direction": "偏空",
+        "momentum": -53.99,
+        "ma_gap": -39.88,
+        "ma": 200
+      }
+    }
+  },
+  "whale": {
+    "btc": 7332543.0,
+    "count": 2012,
+    "share": 36.45,
+    "threshold": 1000,
+    "source": "BitInfoCharts",
+    "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
+    "fetched_at": "2026-12-05T23:34:51.395405+08:00",
+    "data_time": null
+  },
+  "attempted_at": "2026-12-05T23:34:51.395440+08:00",
+  "errors": []
+}
