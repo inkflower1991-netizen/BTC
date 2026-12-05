@@ -109,7 +109,11 @@ class HistoryTables(Tables):
         if tag in ('script','style') and self.skip:self.skip-=1
 def historical_whales():
     parser=HistoryTables()
-    parser.feed(fetch(HISTORY_URL).decode('utf-8',errors='replace'))
+    try:
+        raw=fetch(HISTORY_URL)
+    except Exception:
+        raw=fetch('https://www.bitinfocharts.com/bitcoin-distribution-history.html')
+    parser.feed(raw.decode('utf-8',errors='replace'))
     grouped={}
     for date,row in parser.dated:
         if len(row)<6:continue
