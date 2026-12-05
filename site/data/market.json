@@ -1,38 +1,38 @@
 {
   "market": {
-    "price": 42180.6,
-    "updated_at": "2026-12-06T00:10:17.472000+08:00",
+    "price": 42935.2,
+    "updated_at": "2026-12-06T00:41:46.270000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": -0.2,
-      "week": -29.68,
-      "month": -28.39,
-      "year": -52.04
+      "day": 1.59,
+      "week": -28.42,
+      "month": -27.1,
+      "year": -51.18
     },
     "signals": {
       "1H": {
-        "direction": "偏空",
-        "momentum": -1.07,
-        "ma_gap": -0.79,
+        "direction": "偏多",
+        "momentum": 1.07,
+        "ma_gap": 1.24,
         "ma": 12
       },
       "1D": {
         "direction": "偏空",
-        "momentum": -17.68,
-        "ma_gap": -7.28,
+        "momentum": -15.29,
+        "ma_gap": -5.25,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -44.53,
-        "ma_gap": -33.59,
+        "momentum": -43.54,
+        "ma_gap": -32.41,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -53.37,
-        "ma_gap": -40.57,
+        "momentum": -52.53,
+        "ma_gap": -39.51,
         "ma": 200
       }
     }
@@ -71,9 +71,9 @@
       "year": null
     }
   },
-  "attempted_at": "2026-12-06T00:10:19.469052+08:00",
+  "attempted_at": "2026-12-06T00:41:47.381207+08:00",
   "errors": [
-    "whale_history"
+    "whale"
   ],
   "whale_history": [
     {
