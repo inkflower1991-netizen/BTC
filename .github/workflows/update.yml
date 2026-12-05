@@ -3,20 +3,10 @@ on:
   schedule:
     - cron: '0 0,6,12 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/update.yml'
-      - 'update.py'
-      - 'market.py'
-      - 'site/index.html'
-      - 'site/data/**'
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
-  group: btc-intelligence
+  group: btc-news
   cancel-in-progress: false
 jobs:
   update:
@@ -33,10 +23,7 @@ jobs:
           git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git fetch --no-tags origin refs/heads/main
           git checkout -B main FETCH_HEAD
-      - name: Update market and whale data
-        run: python3 market.py
       - name: Install local AI (no paid API)
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           if ! curl -fsS http://127.0.0.1:11434/api/tags; then nohup ollama serve > /tmp/ollama.log 2>&1 & fi
@@ -46,31 +33,22 @@ jobs:
       - name: Gather and analyze
         id: analyze
         continue-on-error: true
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-ai]') || hashFiles('site/data/reports/*.json') == ''
         run: |
           python3 update.py
       - name: Record incomplete news update
         if: steps.analyze.outcome == 'failure'
         run: echo 'News update did not yield ten validated events; retained last complete report.' >> "$GITHUB_STEP_SUMMARY"
       - name: Save history
-        if: success()
+        if: steps.analyze.outcome == 'success'
         run: |
           git config user.name 'btc-intelligence[bot]'
           git config user.email 'btc-intelligence[bot]@users.noreply.github.com'
-          git add site/data
-          git diff --cached --quiet || git commit -m 'Update BTC intelligence'
-          git push origin HEAD:refs/heads/main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: update
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publish
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git add site/data/index.json site/data/reports
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update BTC intelligence'
+            for n in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:refs/heads/main; then exit 0; fi
+            done
+            exit 1
+          fi
