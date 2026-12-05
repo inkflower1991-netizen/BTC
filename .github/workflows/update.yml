@@ -9,6 +9,7 @@ on:
       - '.github/workflows/update.yml'
       - 'update.py'
       - 'site/index.html'
+      - 'site/data/**'
 permissions:
   contents: write
   pages: write
@@ -22,19 +23,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Checkout SHA-256 repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git fetch --no-tags origin refs/heads/main
+          git checkout -B main FETCH_HEAD
       - name: Install local AI (no paid API)
+        if: github.event_name != 'push' || hashFiles('site/data/reports/*.json') == ''
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           if ! curl -fsS http://127.0.0.1:11434/api/tags; then nohup ollama serve > /tmp/ollama.log 2>&1 & fi
           for n in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/tags && break; sleep 2; done
           ollama pull qwen2.5:7b
       - name: Gather and analyze
+        id: analyze
+        if: github.event_name != 'push' || hashFiles('site/data/reports/*.json') == ''
         run: python3 update.py
       - name: Save history
+        if: steps.analyze.outcome == 'success'
         run: |
           git config user.name 'btc-intelligence[bot]'
           git config user.email 'btc-intelligence[bot]@users.noreply.github.com'
