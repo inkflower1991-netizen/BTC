@@ -173,30 +173,61 @@ def whale_history(old,current,dated):
         current['baseline_btc'][k]=obs['btc'] if obs else None
         current['baseline_method'][k]='站內擷取值' if obs else None
     return [x for x in archive if dt.datetime.fromisoformat(x['fetched_at'])>=now-dt.timedelta(days=400)]
+
+BGE_COINS='https://charts.bgeometrics.com/reports/bitcoin_distribution_coins_tables.html'
+BGE_ADDR='https://charts.bgeometrics.com/reports/bitcoin_distribution_addr.html'
+def bge_table(url):
+    raw=fetch(url).decode('utf-8',errors='replace')
+    parser=Tables();parser.feed(raw)
+    plain=re.sub(r'<[^>]+>',' ',raw)
+    match=re.search(r'\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(20\d\d)\b',plain,re.I)
+    if not match:raise ValueError('BGeometrics missing report date')
+    date=dt.datetime.strptime(match[1]+' '+match[2][:3]+' '+match[3],'%d %b %Y').date()
+    def num(s):
+        s=s.replace(',','').replace('−','-').replace('\u00a0','').strip()
+        if not re.fullmatch(r'[+-]?\d+(?:\.\d+)?',s):raise ValueError('Invalid report number')
+        return float(s)
+    rows={}
+    for row in parser.rows:
+        if len(row)<9:continue
+        key=row[0].strip().lower()
+        if key in ('whale','humpback','total'):
+            rows[key]=[num(x) for x in row[2:9]]
+    if not {'whale','humpback','total'}.issubset(rows):raise ValueError('Incomplete distribution table')
+    return date,rows
+def bge_whale():
+    date,rows=bge_table(BGE_COINS)
+    today=dt.datetime.now(TZ).date()
+    if not 0<=(today-date).days<=3:raise ValueError('Stale or future BGeometrics report: '+str(date))
+    combined=[a+b for a,b in zip(rows['whale'],rows['humpback'])]
+    total,yesterday,delta_day,delta_week,delta_month,delta_3m,delta_year=combined
+    supply=rows['total'][0]
+    if not 0<total<=supply or abs(total-yesterday-delta_day)>2:raise ValueError('BGeometrics totals inconsistent')
+    changes={};baselines={};base_btc={};methods={};deltas={}
+    for key,delta,period in [('day',delta_day,'日'),('week',delta_week,'週'),('month',delta_month,'月'),('year',delta_year,'年')]:
+        base=total-delta
+        if not 0<base<=21000000:raise ValueError('Invalid historical base')
+        changes[key]=pct(total,base);base_btc[key]=base;deltas[key]=delta
+        baselines[key]=None;methods[key]='來源'+period+'變動'
+    count=None
+    try:
+        adate,arows=bge_table(BGE_ADDR)
+        if adate==date:count=int(arows['whale'][0]+arows['humpback'][0])
+    except Exception as e:print('BGeometrics address count unavailable:',str(e))
+    return dict(btc=total,count=count,share=round(total/supply*100,2),threshold=1000,source='BGeometrics',url=BGE_COINS,fetched_at=dt.datetime.now(TZ).isoformat(),data_time=date.isoformat(),changes=changes,baselines=baselines,baseline_btc=base_btc,baseline_method=methods,delta_btc=deltas,change_basis='provider_period')
+
 def run():
     old=json.loads(FILE.read_text()) if FILE.exists() else {}
     result=dict(old);errors=[]
-    for key,fn in [('market',prices),('whale',whale)]:
+    for key,fn in [('market',prices),('whale',bge_whale)]:
         try:result[key]=fn()
         except Exception as e:errors.append(key);print(key,type(e).__name__,str(e))
-    dated={x['date']:x for x in old.get('whale_daily_history',[])}
-    try:
-        fresh=historical_whales()
-        dated.update({x['date']:x for x in fresh})
-        print('Historical whale distribution dates:',[x['date'] for x in fresh])
-    except Exception as e:
-        errors.append('whale_history');print('Historical whale source unavailable:',type(e).__name__,str(e))
-    today=dt.datetime.now(TZ).date()
-    series=sorted((x for x in dated.values() if 0<=(today-dt.date.fromisoformat(x['date'])).days<=400),key=lambda x:x['date'])
-    # If live provider falls back to another source, use the latest dated
-    # BitInfoCharts record when fresh enough, for a consistent comparison.
-    if series and (not result.get('whale') or result['whale']['source']!='BitInfoCharts' or 'whale' in errors):
-        latest=series[-1]
-        if (today-dt.date.fromisoformat(latest['date'])).days<=2:
-            result['whale']={k:latest[k] for k in ('btc','count','share','source','threshold','url')}
-            result['whale'].update(data_time=latest['date'],fetched_at=dt.datetime.now(TZ).isoformat())
-    result['whale_daily_history']=series
-    result['whale_history']=whale_history(old,result.get('whale'),series)
+    # Keep the last same-provider complete report if a refresh fails.
+    if 'whale' in errors and not result.get('whale'):
+        try:result['whale']=whale()
+        except Exception:pass
+    if result.get('whale',{}).get('change_basis')!='provider_period':
+        result['whale_history']=whale_history(old,result.get('whale'),old.get('whale_daily_history',[]))
     result['attempted_at']=dt.datetime.now(TZ).isoformat();result['errors']=errors
     FILE.parent.mkdir(parents=True,exist_ok=True)
     FILE.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
