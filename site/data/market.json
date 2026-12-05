@@ -1,6 +1,6 @@
 {
   "market": {
-    "price": 42828.0,
+    "price": 42828,
     "updated_at": "2026-12-06T00:42:30.126000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
@@ -38,71 +38,77 @@
     }
   },
   "whale": {
-    "btc": 7335490.0,
-    "count": 2014,
-    "share": 36.47,
+    "btc": 7315035,
+    "count": null,
+    "share": 36.36,
     "threshold": 1000,
-    "source": "BitInfoCharts",
-    "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
-    "fetched_at": "2026-12-06T00:10:19.367260+08:00",
-    "data_time": null,
+    "source": "Perly Charts / Bitview",
+    "url": "https://charts.perly.io/chart/coin-distribution",
+    "fetched_at": "2026-12-06T00:42:00+08:00",
+    "data_time": "2026-12-04",
     "changes": {
-      "day": 0.04,
-      "week": null,
-      "month": null,
-      "year": null
+      "day": 0.41,
+      "week": 1.26,
+      "month": 1.99,
+      "year": 2.86
     },
     "baselines": {
-      "day": "2026-12-05T23:41:05.410728+08:00",
-      "week": null,
+      "day": "2026-12-03",
+      "week": "2026-11-27",
       "month": null,
-      "year": null
+      "year": "2025-12-04"
     },
     "baseline_btc": {
-      "day": 7332543.0,
-      "week": null,
-      "month": null,
-      "year": null
+      "day": 7285378,
+      "week": 7224095,
+      "month": 7172610,
+      "year": 7111579
     },
     "baseline_method": {
-      "day": "站內擷取值",
-      "week": null,
-      "month": null,
-      "year": null
-    }
+      "day": "來源1日變動",
+      "week": "來源1週變動",
+      "month": "來源1月變動",
+      "year": "來源1年變動"
+    },
+    "delta_btc": {
+      "day": 29657,
+      "week": 90940,
+      "month": 142425,
+      "year": 203456
+    },
+    "change_basis": "provider_period",
+    "collection_method": "公開網頁搜尋"
   },
   "attempted_at": "2026-12-06T00:42:31.067942+08:00",
-  "errors": [
-    "whale"
-  ],
+  "errors": [],
   "whale_history": [
     {
       "fetched_at": "2026-12-05T23:41:05.410728+08:00",
-      "btc": 7332543.0,
+      "btc": 7332543,
       "source": "BitInfoCharts",
       "threshold": 1000
     },
     {
       "fetched_at": "2026-12-05T23:59:33.685275+08:00",
-      "btc": 7224370.0,
+      "btc": 7224370,
       "source": "ChainQuery",
       "threshold": 1000
     },
     {
       "fetched_at": "2026-12-06T00:06:23.831177+08:00",
-      "btc": 7335490.0,
+      "btc": 7335490,
       "source": "BitInfoCharts",
       "threshold": 1000
     },
     {
       "fetched_at": "2026-12-06T00:07:19.683126+08:00",
-      "btc": 7335490.0,
+      "btc": 7335490,
       "source": "BitInfoCharts",
       "threshold": 1000
     },
     {
       "fetched_at": "2026-12-06T00:10:19.367260+08:00",
-      "btc": 7335490.0,
+      "btc": 7335490,
       "source": "BitInfoCharts",
       "threshold": 1000
     }
