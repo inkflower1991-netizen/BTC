@@ -225,10 +225,40 @@ def bge_whale():
     except Exception as e:print('BGeometrics address count unavailable:',str(e))
     return dict(btc=total,count=count,share=round(total/supply*100,2),threshold=1000,source='BGeometrics',url=BGE_COINS,fetched_at=dt.datetime.now(TZ).isoformat(),data_time=date.isoformat(),changes=changes,baselines=baselines,baseline_btc=base_btc,baseline_method=methods,delta_btc=deltas,change_basis='provider_period')
 
+
+NEWHEDGE='https://newhedge.io/bitcoin/coin-distribution'
+def newhedge_whale():
+    raw=fetch(NEWHEDGE).decode('utf-8',errors='replace')
+    parser=Tables();parser.feed(raw)
+    rows={}
+    for row in parser.rows:
+        if not row:continue
+        match=re.search(r'\b(whale|humpback|total)\b',row[0],re.I)
+        if not match:continue
+        key=match[1].lower()
+        nums=[]
+        for cell in row[1:]:
+            s=cell.replace(',','').replace('−','-').strip()
+            if re.fullmatch(r'[+-]?\d+(?:\.\d+)?',s):nums.append(float(s))
+        if len(nums)>=7:rows[key]=nums[:7]
+    if not {'whale','humpback','total'}.issubset(rows):raise ValueError('Incomplete Newhedge HTML table')
+    total,yesterday,day,week,month,quarter,year=[a+b for a,b in zip(rows['whale'],rows['humpback'])]
+    supply=rows['total'][0]
+    if not 0<total<=supply<=21000000 or abs(total-yesterday-day)>2:raise ValueError('Invalid Newhedge totals')
+    deltas=dict(day=day,week=week,month=month,year=year)
+    base={k:total-v for k,v in deltas.items()}
+    if any(not 0<v<=21000000 for v in base.values()):raise ValueError('Invalid Newhedge base')
+    return dict(btc=total,count=None,share=round(total/supply*100,2),threshold=1000,source='Newhedge',url=NEWHEDGE,fetched_at=dt.datetime.now(TZ).isoformat(),data_time=None,changes={k:pct(total,v) for k,v in base.items()},baselines={k:None for k in base},baseline_btc=base,baseline_method=dict(day='來源1日變動',week='來源1週變動',month='來源1月變動',year='來源1年變動'),delta_btc=deltas,change_basis='provider_period',collection_method='公開網頁表格；原始快照時刻未確認')
+def public_whale():
+    for fn in (bge_whale,newhedge_whale):
+        try:return fn()
+        except Exception as e:print(fn.__name__,type(e).__name__,str(e))
+    raise RuntimeError('Public whale HTML sources unavailable')
+
 def run():
     old=json.loads(FILE.read_text()) if FILE.exists() else {}
     result=dict(old);errors=[]
-    for key,fn in [('market',prices),('whale',bge_whale)]:
+    for key,fn in [('market',prices),('whale',public_whale)]:
         try:result[key]=fn()
         except Exception as e:errors.append(key);print(key,type(e).__name__,str(e))
     # Keep the last same-provider complete report if a refresh fails.
