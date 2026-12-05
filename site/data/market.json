@@ -1,66 +1,80 @@
 {
   "market": {
-    "price": 42230.9,
-    "updated_at": "2026-12-05T23:59:31.872000+08:00",
+    "price": 42136.5,
+    "updated_at": "2026-12-06T00:06:22.173000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": -17.43,
-      "week": -29.6,
-      "month": -28.3,
-      "year": -51.98
+      "day": -0.3,
+      "week": -29.75,
+      "month": -28.46,
+      "year": -52.09
     },
     "signals": {
       "1H": {
         "direction": "偏空",
-        "momentum": -1.58,
-        "ma_gap": -1.0,
+        "momentum": -1.5,
+        "ma_gap": -0.98,
         "ma": 12
       },
       "1D": {
         "direction": "偏空",
-        "momentum": -17.68,
-        "ma_gap": -7.36,
+        "momentum": -17.58,
+        "ma_gap": -7.44,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -47.41,
-        "ma_gap": -34.67,
+        "momentum": -44.59,
+        "ma_gap": -33.66,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -54.58,
-        "ma_gap": -40.65,
+        "momentum": -53.42,
+        "ma_gap": -40.64,
         "ma": 200
       }
     }
   },
   "whale": {
-    "btc": 7224370.0,
-    "count": 1998,
-    "share": 35.92,
+    "btc": 7335490.0,
+    "count": 2014,
+    "share": 36.47,
     "threshold": 1000,
-    "source": "ChainQuery",
-    "url": "https://chainquery.com/reports/distribution",
-    "fetched_at": "2026-12-05T23:59:33.685275+08:00",
+    "source": "BitInfoCharts",
+    "url": "https://bitinfocharts.com/top-100-richest-bitcoin-addresses.html",
+    "fetched_at": "2026-12-06T00:06:23.831177+08:00",
     "data_time": null,
     "changes": {
-      "day": null,
+      "day": 0.04,
       "week": null,
       "month": null,
       "year": null
     },
     "baselines": {
-      "day": null,
+      "day": "2026-12-05T23:41:05.410728+08:00",
+      "week": null,
+      "month": null,
+      "year": null
+    },
+    "baseline_btc": {
+      "day": 7332543.0,
+      "week": null,
+      "month": null,
+      "year": null
+    },
+    "baseline_method": {
+      "day": "站內擷取值",
       "week": null,
       "month": null,
       "year": null
     }
   },
-  "attempted_at": "2026-12-05T23:59:33.685343+08:00",
-  "errors": [],
+  "attempted_at": "2026-12-06T00:06:23.868223+08:00",
+  "errors": [
+    "whale_history"
+  ],
   "whale_history": [
     {
       "fetched_at": "2026-12-05T23:41:05.410728+08:00",
@@ -73,6 +87,13 @@
       "btc": 7224370.0,
       "source": "ChainQuery",
       "threshold": 1000
+    },
+    {
+      "fetched_at": "2026-12-06T00:06:23.831177+08:00",
+      "btc": 7335490.0,
+      "source": "BitInfoCharts",
+      "threshold": 1000
     }
-  ]
+  ],
+  "whale_daily_history": []
 }
