@@ -86,27 +86,74 @@
     for(const k of PERIODS){const b=btc-delta_btc[k];if(!(b>0&&b<=21000000))throw Error('Invalid baseline');baseline_btc[k]=b;changes[k]=pct(btc,b);}
     return {btc,count:null,share:Math.round(btc/supply*10000)/100,threshold:1000,source:'Newhedge',url,fetched_at:new Date().toISOString(),data_time:null,changes,baseline_btc,delta_btc,change_basis:'provider_period',baselines:{},baseline_method:{},collection_method:'公開報表；來源快照時刻未確認'};
   }
+  let savedReports=[],archiveReport=null,archivePath=null,liveItems=[],liveFingerprint='';
+  function zh(text){
+    if(typeof text!=='string')return '';
+    if(!window.OpenCC?.Converter)throw Error('Traditional Chinese converter unavailable');
+    zh.convert ||= window.OpenCC.Converter({from:'cn',to:'tw'});
+    return zh.convert(text.trim());
+  }
+  function eqnItem(s){
+    if(!s||typeof s.zh!=='string'||!s.zh.trim())return null;
+    const time=Date.parse(s.time);
+    if(!Number.isFinite(time)||time>Date.now()+600000||Date.now()-time>72*HOUR)return null;
+    const lines=s.zh.trim().split(/\r?\n/).filter(Boolean);
+    const title=zh(lines[0]).slice(0,180);
+    if(!title)return null;
+    const sourceUrl=[s.source_url,s.url].find(x=>typeof x==='string'&&/^https:\/\//i.test(x));
+    if(!sourceUrl)return null;
+    const summary=zh(lines.slice(1).join('\n')).slice(0,700)||'公開快訊目前僅提供標題；請參閱來源原文。';
+    return {title,event_time:'未確認（下列為快訊發布時間）',summary,impact:'本站尚未完成分析，暫不判斷市場方向。',direction:'未確定',stars:0,horizon:'待確認',confidence:'即時公開快訊｜尚未經本站查證',sources:[{source:String(s.source||'Equation News'),title_zh:title,url:sourceUrl,published:new Date(time).toISOString()}]};
+  }
+  async function getLiveItems(){
+    const res=await get('https://api.eqn.news/public/v1/news?channel=main&coin=BTC&limit=30');
+    const body=await res.json();
+    if(!Array.isArray(body.items))throw Error('Invalid news response');
+    return body.items.map(eqnItem).filter(Boolean);
+  }
+  const normalizeTitle=s=>String(s||'').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+  function combineNews(){
+    const candidates=[...(liveItems||[]),...(archiveReport?.items||[])].sort((a,b)=>(Date.parse(publishedDate(b))||0)-(Date.parse(publishedDate(a))||0));
+    const items=[],urls=new Set(),titles=new Set();
+    for(const x of candidates){
+      const keys=(x.sources||[]).map(s=>s.url).filter(Boolean),title=normalizeTitle(x.title);
+      if(!title||titles.has(title)||keys.some(k=>urls.has(k)))continue;
+      items.push(x);titles.add(title);keys.forEach(k=>urls.add(k));
+      if(items.length===10)break;
+    }
+    return items;
+  }
   async function refreshNews(){
-    // Keep history selections and detail navigation stable. Only switch the
-    // latest report on the home view when a genuinely new report is published.
-    const next=await read('index.json');
-    if(!Array.isArray(next)||!next.length)return;
-    next.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
-    const complete=next.filter(x=>x.count===10);
-    const ordered=complete.length?[...complete,...next.filter(x=>x.count!==10)]:next;
-    const oldPath=list[Number($('report').value)]?.path;
-    const showingLatest=!oldPath||oldPath===list[0]?.path;
+    const oldPath=list[Number($('report').value)]?.path||'__live__';
     const detail=location.hash.startsWith('#event-');
-    const target=showingLatest&&!detail?ordered[0]?.path:oldPath;
-    const idx=Math.max(0,ordered.findIndex(x=>x.path===target));
-    const path=ordered[idx]?.path;
-    const changed=JSON.stringify(ordered)!==JSON.stringify(list);
-    if(changed){
-      list=ordered;$('report').replaceChildren();
-      list.forEach((x,i)=>{const o=make('option',fmt(x.updated_at)+(x.count!==10?'（歷史未滿十則）':''));o.value=i;$('report').append(o);});
+    const [archive,feed]=await Promise.allSettled([read('index.json'),getLiveItems()]);
+    if(archive.status==='fulfilled'&&Array.isArray(archive.value)){
+      savedReports=archive.value.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+      const preferred=savedReports.find(x=>x.count===10)||savedReports[0];
+      if(preferred&&archivePath!==preferred.path){
+        try{archiveReport=await read(preferred.path);archivePath=preferred.path;}catch(e){}
+      }
+    }
+    if(feed.status==='fulfilled')liveItems=feed.value;
+    const items=combineNews();
+    if(items.length){
+      const fp=JSON.stringify(items);
+      if(fp!==liveFingerprint){
+        liveFingerprint=fp;
+        liveReport={updated_at:new Date().toISOString(),source_count:liveItems.length+(archiveReport?.source_count||0),items,method:'即時公開快訊＋最近AI報告；依發布時間排列，未分析快訊標示待評估。'};
+      }
+    }
+    const next=[...(liveReport?[{path:'__live__',updated_at:liveReport.updated_at,count:liveReport.items.length}]:[]),...savedReports];
+    if(!next.length)throw Error('No news available');
+    const idx=Math.max(0,next.findIndex(x=>x.path===oldPath));
+    const chosen=next[idx].path;
+    if(JSON.stringify(next)!==JSON.stringify(list)){
+      list=next;$('report').replaceChildren();
+      list.forEach((x,i)=>{const o=make('option',x.path==='__live__'?'即時新聞（30秒）':fmt(x.updated_at)+(x.count!==10?'（歷史未滿十則）':''));o.value=i;$('report').append(o);});
       $('report').value=String(idx);
     }
-    if(!current||path!==oldPath)await select();
+    if(!current||chosen!==oldPath||(chosen==='__live__'&&!detail&&current!==liveReport))await select();
+    if(feed.status==='rejected')throw Error('Live source unavailable; retained latest valid report');
   }
   async function refresh(){
     if(busy)return;busy=true;
@@ -124,7 +171,7 @@
       if(market||whale)renderMarket({market,whale,errors,attempted_at:new Date().toISOString()},results[1].status==='fulfilled');
       else $('marketStatus').textContent='行情尚未取得，30秒後重新檢查。';
       if(results[2].status!=='fulfilled')$('marketStatus').textContent+='｜巨鯨使用伺服器最近成功報表';
-      if(results[3].status!=='fulfilled')$('marketStatus').textContent+='｜新聞索引讀取失敗，保留原報告';
+      if(results[3].status!=='fulfilled')$('marketStatus').textContent+='｜即時新聞來源暫不可用，保留最近有效報告';
     }finally{busy=false;}
   }
   refresh();setInterval(refresh,HALFMIN);
