@@ -155,8 +155,9 @@
     if(!current||chosen!==oldPath||(chosen==='__live__'&&!detail&&current!==liveReport))await select();
     if(feed.status==='rejected')throw Error('Live source unavailable; retained latest valid report');
   }
-  async function refresh(){
+  async function refresh(slot=null){
     if(busy)return;busy=true;
+    const checkedAt=new Date().toISOString();
     try{
       const results=await Promise.allSettled([read('market.json'),directMarket(),directWhale(),refreshNews()]);
       const snapshot=results[0].status==='fulfilled'?results[0].value:lastSnapshot;
@@ -168,12 +169,25 @@
       const errors=[];
       if(!market||results[1].status!=='fulfilled')errors.push('market');
       if(!whale||results[2].status!=='fulfilled'&&snapshot?.errors?.includes('whale'))errors.push('whale');
-      if(market||whale)renderMarket({market,whale,errors,attempted_at:new Date().toISOString()},results[1].status==='fulfilled');
+      if(market||whale)renderMarket({market,whale,errors,attempted_at:checkedAt,scheduled_at:slot===null?null:new Date(slot).toISOString()},results[1].status==='fulfilled');
       else $('marketStatus').textContent='行情尚未取得，30秒後重新檢查。';
       if(results[2].status!=='fulfilled')$('marketStatus').textContent+='｜巨鯨使用伺服器最近成功報表';
       if(results[3].status!=='fulfilled')$('marketStatus').textContent+='｜即時新聞來源暫不可用，保留最近有效報告';
     }finally{busy=false;}
   }
-  refresh();setInterval(refresh,HALFMIN);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  // Align to absolute half-minute boundaries, never to page-open time.
+  let timer=null,lastSlot=null;
+  function schedule(){
+    clearTimeout(timer);
+    const next=(Math.floor(Date.now()/HALFMIN)+1)*HALFMIN;
+    timer=setTimeout(()=>{
+      const slot=Math.floor(Date.now()/HALFMIN)*HALFMIN;
+      schedule();
+      if(slot!==lastSlot){lastSlot=slot;void refresh(slot);}
+    },Math.max(0,next-Date.now()));
+  }
+  void refresh();schedule();
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden){schedule();}
+  });
 })();
