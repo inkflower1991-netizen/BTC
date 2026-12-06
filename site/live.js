@@ -2,7 +2,7 @@
 (() => {
   const PERIODS=['day','week','month','year'], SIGNALS=['1H','1D','1M','1Y'];
   const HALFMIN=30000, DAY=86400000, HOUR=3600000, FIVE=300000;
-  let busy=false, previousMarket=null, previousWhale=null;
+  let previousMarket=null, previousWhale=null;
   const pct=(p,b)=>Number.isFinite(p)&&Number.isFinite(b)&&b>0?Math.round((p/b-1)*10000)/100:null;
   const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
   async function get(url,timeout=8000){
@@ -123,57 +123,70 @@
     }
     return items;
   }
-  async function refreshNews(){
-    const oldPath=list[Number($('report').value)]?.path||'__live__';
-    const detail=location.hash.startsWith('#event-');
-    const [archive,feed]=await Promise.allSettled([read('index.json'),getLiveItems()]);
-    if(archive.status==='fulfilled'&&Array.isArray(archive.value)){
-      savedReports=archive.value.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
-      const preferred=savedReports.find(x=>x.count===10)||savedReports[0];
-      if(preferred&&archivePath!==preferred.path){
-        try{archiveReport=await read(preferred.path);archivePath=preferred.path;}catch(e){}
-      }
-    }
-    if(feed.status==='fulfilled')liveItems=feed.value;
+  function publishNews(){
     const items=combineNews();
-    if(items.length){
-      const fp=JSON.stringify(items);
-      if(fp!==liveFingerprint){
-        liveFingerprint=fp;
-        liveReport={updated_at:new Date().toISOString(),source_count:liveItems.length+(archiveReport?.source_count||0),items,method:'即時公開快訊＋最近AI報告；依發布時間排列，未分析快訊標示待評估。'};
-      }
+    if(!items.length)return;
+    const fp=JSON.stringify(items);
+    if(fp!==liveFingerprint){
+      liveFingerprint=fp;
+      liveReport={updated_at:new Date().toISOString(),source_count:liveItems.length+(archiveReport?.source_count||0),items,method:'即時公開快訊＋最近AI報告；依發布時間排列，未分析快訊標示待評估。'};
     }
-    const next=[...(liveReport?[{path:'__live__',updated_at:liveReport.updated_at,count:liveReport.items.length}]:[]),...savedReports];
-    if(!next.length)throw Error('No news available');
-    const idx=Math.max(0,next.findIndex(x=>x.path===oldPath));
-    const chosen=next[idx].path;
+    const next=[{path:'__live__',updated_at:liveReport.updated_at,count:liveReport.items.length},...savedReports];
     if(JSON.stringify(next)!==JSON.stringify(list)){
       list=next;$('report').replaceChildren();
-      list.forEach((x,i)=>{const o=make('option',x.path==='__live__'?'即時新聞（30秒）':fmt(x.updated_at)+(x.count!==10?'（歷史未滿十則）':''));o.value=i;$('report').append(o);});
-      $('report').value=String(idx);
+      list.forEach((x,i)=>{const o=make('option',x.path==='__live__'?'即時新聞（30秒）':fmt(x.updated_at));o.value=i;$('report').append(o);});
     }
-    if(!current||chosen!==oldPath||(chosen==='__live__'&&!detail&&current!==liveReport))await select();
-    if(feed.status==='rejected')throw Error('Live source unavailable; retained latest valid report');
+    $('report').value='0';
+    // Freeze the article being read, not the incoming data. Back returns to latest.
+    if(!current||(!location.hash.startsWith('#event-')&&current!==liveReport)){
+      current=liveReport;draw();
+    }
   }
-  async function refresh(slot=null){
-    if(busy)return;busy=true;
-    const checkedAt=new Date().toISOString();
-    try{
-      const results=await Promise.allSettled([read('market.json'),directMarket(),directWhale(),refreshNews()]);
-      const snapshot=results[0].status==='fulfilled'?results[0].value:lastSnapshot;
-      if(snapshot)lastSnapshot=snapshot;
-      if(results[1].status==='fulfilled')previousMarket=results[1].value;
-      if(results[2].status==='fulfilled')previousWhale=results[2].value;
-      const market=[snapshot?.market,previousMarket].filter(Boolean).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at))[0];
-      const whale=[snapshot?.whale,previousWhale].filter(Boolean).sort((a,b)=>Date.parse(b.fetched_at)-Date.parse(a.fetched_at))[0];
-      const errors=[];
-      if(!market||results[1].status!=='fulfilled')errors.push('market');
-      if(!whale||results[2].status!=='fulfilled'&&snapshot?.errors?.includes('whale'))errors.push('whale');
-      if(market||whale)renderMarket({market,whale,errors,attempted_at:checkedAt,scheduled_at:slot===null?null:new Date(slot).toISOString()},results[1].status==='fulfilled');
-      else $('marketStatus').textContent='行情尚未取得，30秒後重新檢查。';
-      if(results[2].status!=='fulfilled')$('marketStatus').textContent+='｜巨鯨使用伺服器最近成功報表';
-      if(results[3].status!=='fulfilled')$('marketStatus').textContent+='｜即時新聞來源暫不可用，保留最近有效報告';
-    }finally{busy=false;}
+  async function refreshArchive(){
+    const next=await read('index.json');
+    if(!Array.isArray(next))throw Error('Invalid archive');
+    savedReports=next.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+    const preferred=savedReports.find(x=>x.count===10)||savedReports[0];
+    if(preferred&&archivePath!==preferred.path){
+      archiveReport=await read(preferred.path);archivePath=preferred.path;
+    }
+    publishNews();
+  }
+  async function refreshFeed(){liveItems=await getLiveItems();publishNews();}
+  // Independently publish each source as soon as its response arrives.
+  // A failed or slow request must never delay another panel or the next cycle.
+  const active=new Set(),state={snapshot:'pending',market:'pending',whale:'pending',archive:'pending',feed:'pending'};
+  let checkedAt=null,scheduledAt=null;
+  function paintLatest(){
+    const snapshot=lastSnapshot;
+    const market=[snapshot?.market,previousMarket].filter(Boolean).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at))[0];
+    const whale=[snapshot?.whale,previousWhale].filter(Boolean).sort((a,b)=>Date.parse(b.fetched_at)-Date.parse(a.fetched_at))[0];
+    const errors=[];
+    if(!market||state.market==='error')errors.push('market');
+    if(!whale||state.whale==='error'&&snapshot?.errors?.includes('whale'))errors.push('whale');
+    if(market||whale)renderMarket({market,whale,errors,attempted_at:checkedAt,scheduled_at:scheduledAt},market===previousMarket&&!!market);
+    else $('marketStatus').textContent='行情讀取中…';
+    if(state.whale==='error'&&whale)$('marketStatus').textContent+='｜巨鯨使用最近成功報表';
+    if(state.feed==='error')$('marketStatus').textContent+='｜即時新聞來源暫不可用，保留最近有效報告';
+  }
+  function lane(name,fn,onValue=()=>{}){
+    if(active.has(name))return;
+    active.add(name);state[name]='pending';
+    Promise.resolve().then(fn).then(value=>{
+      onValue(value);state[name]='ok';paintLatest();
+    }).catch(error=>{
+      state[name]='error';paintLatest();
+      console.warn('BTC refresh '+name,error);
+    }).finally(()=>active.delete(name));
+  }
+  function refresh(slot=null){
+    checkedAt=new Date().toISOString();
+    scheduledAt=slot===null?null:new Date(slot).toISOString();
+    lane('snapshot',()=>read('market.json'),d=>{lastSnapshot=d;});
+    lane('market',directMarket,m=>{previousMarket=m;});
+    lane('whale',directWhale,w=>{previousWhale=w;});
+    lane('archive',refreshArchive);
+    lane('feed',refreshFeed);
   }
   // Align to absolute half-minute boundaries, never to page-open time.
   let timer=null,lastSlot=null;
@@ -188,6 +201,7 @@
   }
   void refresh();schedule();
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden){schedule();}
+    if(!document.hidden){schedule();void refresh();}
   });
+  window.addEventListener('online',()=>{void refresh();schedule();});
 })();
