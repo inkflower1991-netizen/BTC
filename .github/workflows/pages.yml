@@ -37,6 +37,10 @@ jobs:
           git fetch --no-tags origin refs/heads/main
           git checkout -B main FETCH_HEAD
           test -s site/index.html
+      - name: Verify automatic refresh before deployment
+        run: |
+          node --check site/live.js
+          node tests/live-refresh.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
