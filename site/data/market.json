@@ -1,14 +1,14 @@
 {
   "market": {
-    "price": 42779.2,
-    "updated_at": "2026-12-06T07:02:34.080000+08:00",
+    "price": 44249.4,
+    "updated_at": "2026-12-06T11:48:49.174000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": 1.22,
-      "week": -28.68,
-      "month": -27.37,
-      "year": -51.36
+      "day": 4.7,
+      "week": -26.23,
+      "month": -24.87,
+      "year": -49.69
     },
     "base_prices": {
       "day": 42264.9,
@@ -17,34 +17,34 @@
       "year": 87945.0
     },
     "delta_prices": {
-      "day": 514.3,
-      "week": -17204.7,
-      "month": -16120.6,
-      "year": -45165.8
+      "day": 1984.5,
+      "week": -15734.5,
+      "month": -14650.4,
+      "year": -43695.6
     },
     "signals": {
       "1H": {
-        "direction": "偏空",
-        "momentum": -2.03,
-        "ma_gap": -1.69,
+        "direction": "偏多",
+        "momentum": 1.16,
+        "ma_gap": 0.35,
         "ma": 12
       },
       "1D": {
-        "direction": "偏空",
-        "momentum": -7.03,
-        "ma_gap": -2.48,
+        "direction": "偏多",
+        "momentum": 0.2,
+        "ma_gap": 1.32,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -43.74,
-        "ma_gap": -32.65,
+        "momentum": -41.81,
+        "ma_gap": -30.34,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -52.71,
-        "ma_gap": -39.73,
+        "momentum": -51.08,
+        "ma_gap": -37.66,
         "ma": 200
       }
     }
@@ -56,7 +56,7 @@
     "threshold": 1000,
     "source": "Newhedge",
     "url": "https://newhedge.io/bitcoin/coin-distribution",
-    "fetched_at": "2026-12-06T07:02:35.569370+08:00",
+    "fetched_at": "2026-12-06T11:48:51.162606+08:00",
     "data_time": null,
     "changes": {
       "day": 0.41,
@@ -91,7 +91,7 @@
     "change_basis": "provider_period",
     "collection_method": "公開網頁表格；原始快照時刻未確認"
   },
-  "attempted_at": "2026-12-06T07:02:35.569442+08:00",
+  "attempted_at": "2026-12-06T11:48:51.162669+08:00",
   "errors": [],
   "whale_history": [
     {
