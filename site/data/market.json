@@ -1,68 +1,68 @@
 {
   "market": {
-    "price": 47636.5,
-    "updated_at": "2026-12-09T14:53:11.978000+08:00",
+    "price": 49926.7,
+    "updated_at": "2026-12-10T05:50:12.574000+08:00",
     "symbol": "BTC/USDT 現貨",
     "source": "OKX",
     "changes": {
-      "day": 2.71,
-      "week": 2.63,
-      "month": -19.12,
-      "year": -45.83
+      "day": -1.29,
+      "week": 7.56,
+      "month": -15.23,
+      "year": -43.23
     },
     "base_prices": {
-      "day": 46380.7,
+      "day": 50577.6,
       "week": 46415.9,
       "month": 58899.8,
       "year": 87945.0
     },
     "delta_prices": {
-      "day": 1255.8,
-      "week": 1220.6,
-      "month": -11263.3,
-      "year": -40308.5
+      "day": -650.9,
+      "week": 3510.8,
+      "month": -8973.1,
+      "year": -38018.3
     },
     "signals": {
       "1H": {
-        "direction": "偏多",
-        "momentum": 0.06,
-        "ma_gap": 0.18,
+        "direction": "中性",
+        "momentum": 0.01,
+        "ma_gap": -0.39,
         "ma": 12
       },
       "1D": {
         "direction": "偏多",
-        "momentum": 0.03,
-        "ma_gap": 0.47,
+        "momentum": 5.1,
+        "ma_gap": 2.43,
         "ma": 288
       },
       "1M": {
         "direction": "偏空",
-        "momentum": -37.38,
-        "ma_gap": -21.4,
+        "momentum": -33.89,
+        "ma_gap": -16.48,
         "ma": 30
       },
       "1Y": {
         "direction": "偏空",
-        "momentum": -47.05,
-        "ma_gap": -32.45,
+        "momentum": -46.15,
+        "ma_gap": -29.08,
         "ma": 200
       }
     }
   },
   "whale": {
-    "btc": 7353203.0,
+    "btc": 7362253.0,
     "count": null,
-    "share": 36.55,
+    "share": 36.59,
     "threshold": 1000,
     "source": "Newhedge",
     "url": "https://newhedge.io/bitcoin/coin-distribution",
-    "fetched_at": "2026-12-09T14:53:13.138535+08:00",
+    "fetched_at": "2026-12-10T05:50:14.236650+08:00",
     "data_time": null,
     "changes": {
-      "day": 0.03,
-      "week": 1.64,
-      "month": 2.48,
-      "year": 3.4
+      "day": 0.12,
+      "week": 1.62,
+      "month": 2.56,
+      "year": 3.38
     },
     "baselines": {
       "day": null,
@@ -71,10 +71,10 @@
       "year": null
     },
     "baseline_btc": {
-      "day": 7351141.0,
-      "week": 7234224.0,
-      "month": 7174929.0,
-      "year": 7111615.0
+      "day": 7353201.0,
+      "week": 7244609.0,
+      "month": 7178674.0,
+      "year": 7121474.0
     },
     "baseline_method": {
       "day": "來源1日變動",
@@ -83,15 +83,15 @@
       "year": "來源1年變動"
     },
     "delta_btc": {
-      "day": 2062.0,
-      "week": 118979.0,
-      "month": 178274.0,
-      "year": 241588.0
+      "day": 9052.0,
+      "week": 117644.0,
+      "month": 183579.0,
+      "year": 240779.0
     },
     "change_basis": "provider_period",
     "collection_method": "公開網頁表格；原始快照時刻未確認"
   },
-  "attempted_at": "2026-12-09T14:53:13.138622+08:00",
+  "attempted_at": "2026-12-10T05:50:14.236716+08:00",
   "errors": [],
   "whale_history": [
     {
