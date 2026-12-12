@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const {priceData,whaleData,signalData}=require('../site/charts.js');
+const now=Date.parse('2026-12-12T03:00:00Z');
+const m={price:46000,updated_at:new Date(now).toISOString(),base_prices:{year:88000,month:58000,week:45000,day:45500},price_history:[{t:now-300000,price:45900},{t:now-90000000,price:123},{t:now+1000,price:999}],signals:{'1H':{momentum:0,ma_gap:-1},'1Y':{momentum:-20,ma_gap:-10}}};
+assert.deepEqual(priceData(m).series[0].values,[45900,46000]);
+assert.deepEqual(priceData({...m,price_history:[]}).series[0].values,[88000,58000,45000,45500,46000]);
+assert.deepEqual(whaleData({btc:7300000,baseline_btc:{day:7200000},change_basis:'provider_period'}).series[0].values,[null,null,null,7200000,7300000]);
+assert.deepEqual(signalData(m).series[0].values,[0,null,null,-20]);
+const html=fs.readFileSync('site/index.html','utf8');
+for(const [anchor,id] of [['base-year','chart-price'],['whale-quantity-year','chart-whale'],['signal-gap-1Y','chart-signals']])assert.match(html,new RegExp('id="'+anchor+'">[^<]*</small></div><div class="metric metric-wide chart-tile" id="'+id+'"'));
+assert.match(html,/grid-template-columns:repeat\(8,minmax\(0,1fr\)\)/);
+assert.match(html,/\.market-grid \.chart-tile\{grid-column:span 2/);
+assert.match(html,/BTCCharts\?\.render\(d\)/);
+class Element{constructor(){this.children=[];this.attrs={};this.textContent='';}setAttribute(k,v){this.attrs[k]=v;}append(...v){this.children.push(...v);}replaceChildren(){this.children=[];}}
+const roots=Object.fromEntries(['chart-price','chart-whale','chart-signals'].map(id=>{const nodes={'svg':new Element(),'.chart-title':new Element(),'.chart-note':new Element()};return [id,{querySelector:k=>nodes[k]}]}));
+const context={window:{},document:{createElementNS:(ns,tag)=>Object.assign(new Element(),{tag}),getElementById:id=>roots[id]}};
+vm.createContext(context);vm.runInContext(fs.readFileSync('site/charts.js','utf8'),context);
+context.window.BTCCharts.render({market:m,whale:{btc:7300000,baseline_btc:{day:7200000}}});
+for(const id of Object.keys(roots))assert.ok(roots[id].querySelector('svg').children.some(x=>x.tag==='path'),id+' renders real data');
+context.window.BTCCharts.render({market:{...m,price:47000},whale:{btc:7400000,baseline_btc:{day:7200000}}});
+assert.ok(roots['chart-price'].querySelector('svg').children.some(x=>x.tag==='circle'&&x.children.some(y=>y.textContent.includes('47,000'))));
+console.log('PASS: double-width placement, real data, missing-value handling and in-place SVG refresh');
