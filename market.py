@@ -54,7 +54,7 @@ def prices():
         '1D':signal(p,five,now-dt.timedelta(days=1),288,300000),
         '1M':signal(p,daily,day-dt.timedelta(days=30),30,0),
         '1Y':signal(p,daily,day-dt.timedelta(days=365),200,0)}
-    return dict(price=p,updated_at=now.isoformat(),symbol='BTC/USDT 現貨',source='OKX',changes=changes,base_prices=base_prices,delta_prices=delta_prices,signals=signals)
+    return dict(price=p,price_history=[dict(t=r['t']+300000,price=r['c']) for r in five if r['closed'] and int(now.timestamp()*1000)-86400000<=r['t']+300000<=int(now.timestamp()*1000)],updated_at=now.isoformat(),symbol='BTC/USDT 現貨',source='OKX',changes=changes,base_prices=base_prices,delta_prices=delta_prices,signals=signals)
 class Tables(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.rows=[];self.row=None;self.cell=None
     def handle_starttag(self,tag,attrs):
