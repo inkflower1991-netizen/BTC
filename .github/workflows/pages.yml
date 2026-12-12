@@ -41,6 +41,8 @@ jobs:
         run: |
           node --check site/live.js
           node tests/live-refresh.cjs
+          node --check site/charts.js
+          node tests/charts.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
