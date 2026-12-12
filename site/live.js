@@ -60,7 +60,7 @@
       if(starts[k]===day&&Number(ticker[0].sodUtc8)>0)b=Number(ticker[0].sodUtc8);
       base_prices[k]=b;changes[k]=pct(p,b);delta_prices[k]=b?Math.round((p-b)*1e8)/1e8:null;
     }
-    return {price:p,updated_at:new Date(now).toISOString(),symbol:'BTC/USDT 現貨',source:'OKX',changes,base_prices,delta_prices,signals:{
+    return {price:p,price_history:five.filter(r=>r.closed&&r.t+FIVE<=now&&r.t+FIVE>=now-DAY).map(r=>({t:r.t+FIVE,price:r.c})),updated_at:new Date(now).toISOString(),symbol:'BTC/USDT 現貨',source:'OKX',changes,base_prices,delta_prices,signals:{
       '1H':detect(p,five,now-HOUR,12,FIVE,now),
       '1D':detect(p,five,now-DAY,288,FIVE,now),
       '1M':detect(p,daily,day-30*DAY,30,0,now),
