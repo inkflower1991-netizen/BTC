@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hrsLr0ut9bgwj76dNFQoUkzAVYgtswqfqDSfsLL6WFc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1DPRmdrJ06pKYrNdUvDhg0UtIFl0KtiuaKPK92LpcPg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#101319">
-<title>Codex 任務監控中心 · DANNY</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb33e'/%3E%3Cpath d='M5 16H10L14 7L18 25L22 16H27' stroke='%23101319' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040c1a">
+<title>Starflow · Codex 任務監控中心</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238cecff'/%3E%3Cpath d='M5 16H10L14 7L18 25L22 16H27' stroke='%23101319' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101319;--surface:#191e27;--raise:#212732;--hover:#212934;--border:#303744;--edge:#2a303c;--text:#f0f3f8;--sub:#a7b0c0;--soft:#939fb1;--gold:#ffb341;--active:#4bdbab;--idle:#ffc061;--ended:#87baff;--aborted:#ff818b;--failed:#ff818b;--unknown:#b6bece;--issues:var(--aborted);--all:var(--gold);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -421,46 +421,234 @@ input[type=checkbox]{height:17px;width:17px;accent-color:var(--gold);margin:0}
 }
 @media(prefers-reduced-motion:reduce){.cards .task:hover:not(:disabled){transform:none}}
 
+:root{--gold:#87eaff;--bg:#030a16;--surface:#0c192c;--border:#263952;--edge:#1a3048;--raise:#12263b;--sub:#a6bbd3;--soft:#91a6be;--cyan:#7bfbff}
+html{scrollbar-gutter:auto}
+body{margin:0;background:#040c18}
+body.atlas{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.head{background:linear-gradient(105deg,#061425,#030b19 75%);border-color:#19314b}
+.nav,.wordmark,.commandbar,.toolsRight,.readout,.viewTabs,.panelEnd,#totals{display:flex;align-items:center}
+.nav{padding:0 clamp(15px,2.3vw,45px);min-height:65px;gap:15px;justify-content:space-between;position:relative}
+.wordmark{gap:10px}
+.wordmark h1{font-size:1.32rem;font-weight:600;letter-spacing:.005em;color:#f5fbff}
+.systemMark{color:#65c8ff;display:grid;place-items:center;filter:drop-shadow(0 0 6px #119bfc)}
+#connection{margin-left:6px;font-size:.77rem;letter-spacing:.05em;background:transparent;border:1px solid color-mix(in srgb,var(--t) 26%,transparent);padding:3px 8px}
+#connection i{display:none}
+#nowLine{position:absolute;left:47%;transform:translateX(-50%);color:#8decff;font-size:.99rem;letter-spacing:.025em;max-width:32vw;text-shadow:0 0 12px #288cb97a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#totals{gap:6px;font-size:.86rem;color:#b0c6e1;white-space:nowrap}
+#totals b{font:600 .92rem var(--mono);color:#edf8ff}
+#totals i{height:12px;border-left:1px solid #385067;margin-inline:7px}
+#pick,#help{font-size:.86rem;min-height:36px}
+#help{color:#b2cbe8;padding:0 5px}
+#pick{background:linear-gradient(140deg,#183956,#0b203a);border:1px solid #3b708b;color:#b0f2ff;padding:0 13px}
+#pick:hover{border-color:#71ecff;color:#fff}
+#pick i svg{width:17px}
+button.primary:not(#pick):hover:not(:disabled){background:#bffbff;border-color:#bffbff}
+main.wrap{padding:16px 0 30px}
+.atlas main.wrap{width:100%;max-width:none;padding:0;margin:0;flex:1;display:flex;flex-direction:column}
+.commandbar{justify-content:space-between;gap:10px}
+.atlas .commandbar{order:2;padding:12px 2.2vw calc(12px + env(safe-area-inset-bottom));border-top:1px solid #16273a;background:#040d19}
+.toolsRight{gap:6px}
+.viewTabs{gap:3px}
+.commandbar button:not(.textbutton){color:#aac0d7;line-height:1.3;border:1px solid transparent;border-radius:8px;min-height:36px;font-size:.86rem;height:36px;padding:0 11px;background:transparent}
+.commandbar button.square{width:36px;padding:0}
+.commandbar button.active,.commandbar button[aria-pressed=true],.commandbar #panelBtn.filtered{color:var(--cyan);background:#113044;border-color:#215065}
+.commandbar button:not(.textbutton):hover{background:#152b40;border-color:#284659;color:white}
+.commandbar .readout{gap:10px;font-size:.82rem;color:#a8bcd1}
+.readout .textbutton{font-size:.82rem}
+#motion i{color:#b7d9f7}
+.work{margin-top:16px}
+.work>.heading{margin-bottom:16px}
+.atlas .work{margin:0;position:relative;display:flex;flex-direction:column;flex:1;isolation:isolate}
+.atlas .work>.heading{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.atlas .paging{position:relative;padding:4px 18px;justify-content:center;background:#040c19}
+#skyView{position:relative;flex:1;isolation:isolate;overflow:hidden;min-height:calc(82px + var(--lanes,1)*64px);background:#050e20;--space:#040e1d}
+#skyView canvas,#skyNodes,#intro{position:absolute;width:100%;height:100%;inset:0}
+#deepField,#orbits,#intro canvas{pointer-events:none}
+#skyNodes{isolation:isolate}
+.atlas #empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92%,530px);background:#040e20aa;border:1px solid #244462;backdrop-filter:blur(8px)}
+.atlas #warning{margin:0;border-radius:0;text-align:center}
+#intro{display:block;cursor:pointer;border:0;border-radius:0;padding:0;z-index:8;overflow:hidden}
+#intro,#intro:hover:not(:disabled){background:#01091bd6}
+#intro span,#intro small{display:block;position:absolute;left:50%;transform:translateX(-50%)}
+.introType{font-size:clamp(1.9rem,6.2vw,7rem);font-weight:380;letter-spacing:.17em;text-indent:.17em;line-height:1.4;color:#f2f7ff;bottom:52%;text-shadow:0 0 38px #3192eb77}
+.introLine{top:59%;font-size:clamp(.92rem,1.55vw,1.5rem);letter-spacing:.13em}
+#introCount{top:calc(60% + 31px);font:500 clamp(.68rem,.92vw,1rem) var(--mono);letter-spacing:.14em;color:#a6c1d9}
+.axisLabel{position:absolute;top:14px;transform:translateX(-50%);white-space:nowrap;font:500 .76rem/1.5 system-ui;color:#b9cce6;letter-spacing:.095em}
+.nucleus,.planet,.noPlan,.smallWorker{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.nucleus,.planet{display:grid;place-items:center;border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 46% 32%,#102944,#041123 76%);color:#e9faff}
+.nucleus{height:var(--s);width:var(--s);border:1px solid color-mix(in srgb,var(--tone) 68%,#1d3656);box-shadow:inset 0 0 11px color-mix(in srgb,var(--tone) 18%,transparent),0 0 6px color-mix(in srgb,var(--tone) 31%,transparent)}
+.nucleus:before,.nucleus:after,.planet.now:before{content:"";position:absolute;pointer-events:none;border-radius:50%;inset:-4px;border:1px dashed var(--tone);opacity:.35}
+.nucleus:after{border:1px solid;border-color:var(--tone) transparent;opacity:.68;inset:-3px;animation:spinArc 10s linear infinite}
+.hostOrb{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--tone) 11%,#0b172f),#030a1c 74%);box-shadow:0 0 0 3px #0c1937,0 0 0 4px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 14px color-mix(in srgb,var(--tone) 31%,transparent),0 0 26px color-mix(in srgb,var(--tone) 37%,transparent)}
+.hostOrb:before{inset:-9px;opacity:.51;border-style:dotted;animation:spinArc 40s linear infinite reverse}
+.hostOrb:after{inset:-6px;opacity:1;border-width:1.5px;filter:drop-shadow(0 0 4px var(--tone));animation-duration:12s}
+.hostOrb svg{width:63%;color:var(--tone);filter:drop-shadow(0 0 6px var(--tone))}
+.nodeName,.stepName{position:absolute;display:block;left:50%;transform:translateX(-50%);top:calc(100% + 9px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45;text-align:center;text-shadow:0 1px 3px #010918,0 0 6px #000d,0 0 3px #000e;font-family:system-ui,sans-serif}
+.nodeName{font-size:clamp(.79rem,.99vw,1rem);font-weight:500;color:#e2edf9;max-width:12.5vw}
+.hostOrb .nodeName{top:calc(100% + 14px);font-size:clamp(.87rem,1.18vw,1.26rem);font-weight:550}
+.nodeName small{display:block;color:#aabdd9;font-size:.77em;font-weight:400;margin-top:2px}
+.projectOrb{--s:clamp(36px,3vw,50px)}
+.projectCode{font-size:clamp(.735rem,.92vw,.9rem);font-weight:600;letter-spacing:.025em}
+.projectOrb .nodeName{color:#c7dcf3;font-size:clamp(.75rem,.92vw,.94rem)}
+.branch,.branch:hover:not(:disabled){position:absolute;display:block;border:0;padding:0;background:transparent;min-height:0;line-height:1;font-size:.83rem}
+.branch:focus-visible{outline:1px solid #80d9ff;outline-offset:0}
+.branch .nucleus{--s:30px;font:600 .8rem var(--mono);transition:box-shadow .4s,background .4s,border-color .4s}
+.workerOrb{border-color:#83b5d4;box-shadow:0 0 6px #79bcf14a,inset 0 0 6px #7bcaff30}
+.workerOrb:before{border-color:#89bbd6}
+.workerOrb:after{border-color:#8dcbef transparent}
+.branch .resultOrb{--s:40px;font-size:.83rem;color:var(--tone)}
+.resultOrb:after{animation-direction:reverse}
+.resultOrb .nodeName{color:var(--tone);font-size:.76rem;top:calc(100% + 7px)}
+.planet{height:24px;width:24px;color:var(--p);border:1px solid color-mix(in srgb,var(--p) 70%,transparent);box-shadow:inset 0 0 7px #08172f,0 0 7px #071d36;transition:box-shadow .2s,background .2s}
+.planet em{font:normal .7rem var(--mono);color:#90a5be}
+.planet svg,.resultOrb svg{width:66%;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.planet.past{box-shadow:inset 0 0 7px #83dfff24,0 0 4px #a1e9ff45}
+.planet.now{width:28px;height:28px;color:var(--tone);box-shadow:0 0 11px color-mix(in srgb,var(--tone) 50%,transparent),inset 0 0 10px color-mix(in srgb,var(--tone) 40%,transparent)}
+.planet.now b{height:7px;width:7px;background:var(--tone);border-radius:50%;box-shadow:0 0 9px var(--tone)}
+.planet.now:before{border-color:var(--tone);opacity:.85;animation:spinArc 12s linear infinite}
+.stepName,.noPlan{color:#bbd3e7;font-size:.78rem;font-weight:450;letter-spacing:.01em;max-width:8.2vw;transition:opacity .23s}
+.stepName{opacity:0;top:calc(100% + 10px)}
+.now .stepName,.spot .stepName{opacity:1}
+.now .stepName{color:var(--tone)}
+.nodeName,.stepName,.smallWorker{background:radial-gradient(ellipse at center,#02091bad,transparent 77%);text-shadow:0 0 4px #000,0 1px 4px #030a16,0 0 5px #000}
+.spot .planet,.spot .workerOrb,.spot .resultOrb{box-shadow:0 0 13px color-mix(in srgb,var(--tone) 33%,transparent),inset 0 0 10px color-mix(in srgb,var(--tone) 19%,transparent)}
+.spot .workerOrb{border-color:var(--tone)}
+.spot .workerOrb .nodeName{color:white;font-weight:650}
+.noPlan{max-width:30vw;padding:5px 13px;border-radius:20px;background:#08162bf2;border:1px solid #385470;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes spinArc{to{transform:rotate(360deg)}}
+#panel{width:min(820px,94vw)}
+#panel .summary{grid-template-columns:1fr;margin:15px 0}
+#panel .metric{padding-inline:13px}
+#panel .metric span{gap:5px}
+#panel .trend:before{display:none}
+#panel .trend{border-top:1px solid var(--border)}
+.criteria{display:grid;grid-template-columns:1fr auto auto;gap:10px}
+.criteria .search{width:auto;grid-area:auto}
+.panelEnd{margin-top:14px;justify-content:space-between}
+#panel .subtle{font-size:.84rem}
+@media(max-width:1180px){
+ #nowLine{left:43%;max-width:29vw;font-size:.87rem}
+ .actions{gap:8px}#totals{font-size:.79rem;gap:4px}#totals i{margin-inline:4px}
+ .commandbar button:not(.textbutton){padding-inline:8px}
+ .commandbar .readout,.commandbar .readout button{font-size:.765rem}
+ #motion span{display:none}.commandbar #motion{width:36px;padding:0}
+ .projectOrb{--s:35px}
+ .branch .resultOrb{--s:36px;font-size:.77rem}
+}
+@media(max-width:965px){
+ #nowLine{display:none}
+ .viewTabs span{display:none}
+ .readout #updated{max-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .resultOrb .nodeName{font-size:.72rem}
+ .nodeName{font-size:.73rem}
+ .stepName{font-size:.69rem}
+ .nav{min-height:58px}
+}
+@media(max-width:719px){
+ .nav{min-height:54px;gap:5px;padding-inline:12px}
+ .wordmark{gap:6px}.wordmark h1{font-size:1.12rem}.systemMark svg{width:29px;height:29px}
+ #connection{margin-left:1px;font-size:.71rem;padding:2px 5px;letter-spacing:0}
+ #pick{font-size:.8rem;gap:5px;padding-inline:9px;min-height:34px}
+ .actions{gap:5px}#totals{display:none}
+ .atlas .commandbar,.commandbar{flex-wrap:wrap;gap:5px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+ .readout{justify-content:center;order:-1;width:100%}
+ .readout #updated{max-width:none}
+ .commandbar button:not(.textbutton){height:34px;min-height:34px;padding-inline:8px}
+ .commandbar button.square,.commandbar #motion{width:32px}
+ .commandbar #refresh{width:24px;min-height:21px;height:21px;padding:0}
+ .toolsRight,.viewTabs{gap:2px}
+ #skyView{min-height:calc(56px + var(--lanes,1)*64px)}
+ .axisLabel{font-size:.73rem;top:9px;letter-spacing:.08em}
+ .hostOrb .nodeName{font-size:clamp(.625rem,2.6vw,.8rem);top:calc(100% + 11px);max-width:18.6vw}
+ .hostOrb .nodeName small{display:none}
+ .hostOrb:before{inset:-6px}.hostOrb:after{inset:-4px}
+ .projectOrb{--s:30px}.projectCode{font-size:.65rem}
+ .projectOrb .nodeName{max-width:18vw;font-size:.655rem;top:calc(100% + 6px)}
+ .planet,.planet.now{height:14px;width:14px}
+ .planet.now b{width:4px;height:4px}
+ .planet em{font-size:.52rem}
+ .stepName{display:none}
+ .smallWorker{white-space:nowrap;font-size:clamp(.75rem,3.13vw,.88rem);max-width:39vw;text-overflow:ellipsis;overflow:hidden;text-shadow:0 1px 4px #000;color:#e9f2ff}
+ .branch .resultOrb{--s:32px;font-size:.66rem}
+ .resultOrb .nodeName{font-size:.625rem;top:calc(100% + 4px);max-width:19.3vw}
+ .branch .resultOrb{margin-top:0}
+ .noPlan{font-size:.64rem;padding:2px 6px;max-width:34vw}
+ .criteria{grid-template-columns:1fr 1fr;gap:8px}
+ .criteria .search{grid-column:1/-1}
+ #panel .metric{padding-inline:0}
+ #panel .metric i{display:none}
+ #panel .dialogbody{padding:14px}
+ #panel .metric span{font-size:.68rem}
+ #panel .select i:first-child{display:none}
+ #panel .select select{padding-left:8px}
+}
+@media(max-width:410px){
+ .nav{padding-inline:8px}
+ .actions{gap:2px}
+ #pick i{display:none}
+ .wordmark{gap:4px}
+ .commandbar button:not(.textbutton){padding:0 7px}
+ .commandbar button.square,.commandbar #motion{padding:0;width:30px}
+ #panelBtn{gap:5px}
+ .readout{gap:6px}
+ #panel .metric span{font-size:.648rem}
+}
+@media(max-width:358px){
+ .wordmark h1{font-size:1rem}.systemMark svg{width:23px}
+ #help{padding:0 3px}
+ #pick{padding:0 6px}
+ .atlas .commandbar{padding-inline:6px}
+ .commandbar .readout,.commandbar .readout button{font-size:.7rem}
+ #panel .metric span{font-size:.54rem}
+ .smallWorker{font-size:.69rem}
+}
+@media(max-height:670px) and (min-width:720px){
+ .nav{min-height:48px}
+ #skyView{min-height:calc(54px + var(--lanes,1)*57px)}
+ .atlas .commandbar{padding-block:5px}
+ .branch .resultOrb{--s:31px;font-size:.66rem}
+ .resultOrb .nodeName{font-size:.66rem}
+ .hostOrb .nodeName small{display:none}
+ .projectOrb{--s:28px}
+ .nodeName,.projectOrb .nodeName{font-size:.7rem}
+ .axisLabel{top:9px}
+}
+
 </style>
 </head>
-<body>
+<body class="atlas">
 <header class="head">
-  <div class="wrap bar">
-    <div class="brand"><span class="logo"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path d="M5 18H11L15 8L20 28L24 18H31" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.3" stroke-linejoin="round"/></svg></span><strong>DANNY</strong><span class="division"></span><span class="name">Codex 任務監控<span class="long">中心</span></span></div>
-    <div class="actions">
-      <button class="bare" id="help" aria-label="使用說明" title="使用說明"><i data-icon="help"></i><span class="wide">使用說明</span></button>
-      <button id="pick" class="primary"><i data-icon="folder"></i><span id="pickText">連接紀錄</span></button>
-    </div>
-  </div>
+ <div class="nav">
+  <div class="wordmark"><span class="systemMark" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(-35 20 20)" stroke="currentColor"/><ellipse cx="20" cy="20" rx="13" ry="14" transform="rotate(40 20 20)" stroke="currentColor" stroke-dasharray="10 3 25 4" opacity=".5"/><path d="M20 4Q21 18 34 20Q21 21 20 36Q19 22 6 20Q19 19 20 4Z" fill="#efffff"/><circle cx="31" cy="7" r="2" fill="currentColor"/></svg></span><h1>Starflow</h1><span id="connection" role="status"></span></div>
+  <div id="nowLine" aria-hidden="true"></div>
+  <div class="actions"><span id="totals"></span><button class="bare" id="help" aria-label="使用說明" title="使用說明"><i data-icon="help"></i></button>
+  <button id="pick" class="primary"><i data-icon="folder"></i><span id="pickText">連接紀錄</span></button></div>
+ </div>
 </header>
 <main class="wrap">
-  <noscript>請開啟 JavaScript 後使用監控中心。這個網頁只在瀏覽器內讀取紀錄。</noscript>
-  <section aria-labelledby="overview">
-    <div class="sectionhead">
-      <div class="heading"><h1 id="overview">任務總覽</h1><span id="connection" role="status"></span></div>
-      <div class="end">
-        <button class="square" id="refresh" aria-label="立即更新" title="立即更新" hidden><i data-icon="refresh"></i></button>
-        <label class="select range"><i data-icon="calendar"></i><select id="days" aria-label="最後活動範圍"><option value="1">近 24 小時</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="0">全部時間</option></select><i data-icon="down"></i></label>
-      </div>
-    </div>
-    <div class="source"><span id="updated"></span><button class="textbutton" id="demo"></button><button class="textbutton" id="disconnect" hidden>中斷連線</button><button class="textbutton" id="slideChart" aria-expanded="false" aria-controls="activityPlot">活動圖</button></div>
-    <p id="warning" class="warning" role="alert" hidden></p>
-    <div class="summary" id="summary">
-      <div id="stats" aria-label="依任務狀態篩選"></div>
-      <div class="trend" id="activityPlot">
-        <div class="trend-title"><span>任務活動</span><span class="subtle">過去 24 小時</span></div>
-        <div id="chart"></div>
-      </div>
-    </div>
-  </section>
+  <noscript>請開啟 JavaScript 後使用監控中心。</noscript>
+  <p id="warning" class="warning" role="alert" hidden></p>
+  <div class="commandbar">
+   <div class="viewTabs" role="group" aria-label="檢視方式">
+    <button id="skyMode" aria-label="星流圖" aria-pressed="true" title="星流圖"><i data-icon="flow"></i><span>星流圖</span></button>
+    <button id="cardMode" aria-label="卡片檢視" aria-pressed="false" title="卡片檢視"><i data-icon="grid"></i><span>卡片</span></button>
+    <button id="listMode" aria-label="清單檢視" aria-pressed="false" title="清單檢視"><i data-icon="list"></i><span>清單</span></button>
+   </div>
+   <div class="readout"><span id="updated"></span><button class="textbutton" id="demo"></button><button class="textbutton" id="disconnect" hidden>中斷連線</button><button class="square" id="refresh" aria-label="立即更新" title="立即更新" hidden><i data-icon="refresh"></i></button></div>
+   <div class="toolsRight">
+    <button id="replay" class="square" title="重播片頭" aria-label="重播片頭"><i data-icon="repeat"></i></button>
+    <button id="motion" aria-label="暫停動畫"></button>
+    <button id="panelBtn" aria-haspopup="dialog" title="搜尋、篩選與活動圖"><i data-icon="filter"></i><span>篩選</span></button>
+    <button id="screen" class="square" title="全螢幕" aria-label="全螢幕"><i data-icon="screen"></i></button>
+   </div>
+  </div>
   <section class="work" aria-labelledby="listTitle">
-    <div class="sectionhead tools">
-      <div class="heading"><h2 id="listTitle">任務看板</h2><span class="count" id="count" aria-live="polite"></span></div>
-      <div class="controls">
-        <label class="search"><i data-icon="search"></i><input aria-label="搜尋任務或專案" type="search" id="search" placeholder="搜尋任務或專案" autocomplete="off" spellcheck="false"></label>
-        <label class="select"><i data-icon="filter"></i><select id="filter" aria-label="篩選任務狀態"><option value="all">全部狀態</option><option value="active">近期活動</option><option value="idle">待確認</option><option value="ended">本輪結束</option><option value="issues">中斷或失敗</option><option value="aborted">已中斷</option><option value="failed">本輪失敗</option><option value="unknown">未知</option></select><i data-icon="down"></i></label>
-        <div class="views"><button id="motion" aria-label="暫停動畫"></button><div class="switch" role="group" aria-label="版面"><button class="square" id="cardMode" aria-label="卡片檢視" title="卡片檢視" aria-pressed="true"><i data-icon="grid"></i></button><button class="square" id="listMode" aria-label="清單檢視" title="清單檢視" aria-pressed="false"><i data-icon="list"></i></button></div></div>
-      </div>
+    <div class="heading"><h2 id="listTitle">任務星流圖</h2><span class="count" id="count" aria-live="polite"></span></div>
+    <div id="skyView">
+     <canvas id="deepField" aria-hidden="true"></canvas>
+     <canvas id="orbits" aria-hidden="true"></canvas>
+     <div id="skyNodes"></div>
+     <button id="intro" aria-label="略過片頭" hidden><canvas id="wave" aria-hidden="true"></canvas><span class="introType">STARFLOW</span><span class="introLine">Codex 任務監控中心</span><small id="introCount"></small></button>
     </div>
     <div class="board cards" id="board">
       <div class="columns gridline" id="columns">
@@ -474,8 +662,28 @@ input[type=checkbox]{height:17px;width:17px;accent-color:var(--gold);margin:0}
     </div>
     <div class="paging" id="paging" hidden><span id="part"></span><button class="square" id="prev" aria-label="上一頁"><i data-icon="prev"></i></button><button class="square" id="next" aria-label="下一頁"><i data-icon="next"></i></button></div>
   </section>
-  <footer><span><i data-icon="shield"></i>唯讀監控，紀錄留在本機</span><span id="policyNote">依對話最新一輪分類，時間以台灣時間顯示。</span></footer>
 </main>
+<dialog id="panel" aria-labelledby="overview">
+ <div class="dialoghead"><h2 id="overview">搜尋與篩選</h2><button class="square close" aria-label="關閉篩選" data-close><i data-icon="close"></i></button></div>
+ <div class="dialogbody">
+  <div class="criteria">
+        <label class="search"><i data-icon="search"></i><input aria-label="搜尋任務或專案" type="search" id="search" placeholder="搜尋任務或專案" autocomplete="off" spellcheck="false"></label>
+        <label class="select"><i data-icon="filter"></i><select id="filter" aria-label="篩選任務狀態"><option value="all">全部狀態</option><option value="active">近期活動</option><option value="idle">待確認</option><option value="ended">本輪結束</option><option value="issues">中斷或失敗</option><option value="aborted">已中斷</option><option value="failed">本輪失敗</option><option value="unknown">未知</option></select><i data-icon="down"></i></label>
+        <label class="select range"><i data-icon="calendar"></i><select id="days" aria-label="最後活動範圍"><option value="1">近 24 小時</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="0">全部時間</option></select><i data-icon="down"></i></label>
+  </div>
+    <div class="summary" id="summary">
+      <div id="stats" aria-label="依任務狀態篩選"></div>
+      <div class="trend" id="activityPlot">
+        <div class="trend-title"><span>任務活動</span><span class="subtle">過去 24 小時</span></div>
+        <div id="chart"></div>
+      </div>
+    </div>
+
+  <button class="textbutton" id="slideChart" aria-expanded="false" aria-controls="activityPlot">活動圖</button>
+  <p id="policyNote" class="subtle"></p>
+  <div class="panelEnd"><button id="clearAll">重設條件</button><button class="primary" id="seeResults">查看任務</button></div>
+ </div>
+</dialog>
 <dialog id="setup" aria-labelledby="setupTitle">
   <div class="dialoghead"><h2 id="setupTitle">連接 Codex 紀錄</h2><button class="square close" aria-label="關閉" data-close><i data-icon="close"></i></button></div>
   <div class="dialogbody">
@@ -498,11 +706,12 @@ input[type=checkbox]{height:17px;width:17px;accent-color:var(--gold);margin:0}
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="dialoghead"><h2 id="guideTitle">使用說明</h2><button class="square close" aria-label="關閉" data-close><i data-icon="close"></i></button></div>
   <div class="dialogbody info">
+    <h3>怎麼看星流圖？</h3><p>由左往右依序是 AI、專案、任務、計畫步驟和本輪結果。點任務能查看完整步驟與最近活動。光點表示近期有活動，移動速度是動畫效果。驚嘆號表示最近紀錄曾請求授權或輸入，請回 Codex 確認是否還在等待。</p><p>示範模式使用三組虛構的工作紀錄。連接後只顯示這台電腦的 Codex 紀錄，依工作資料夾分組。未提供計畫時會顯示最後活動。步驟較多時會合併顯示，點開可查看每一步。</p>
     <h3>從哪裡開始？</h3><p>點「連接紀錄」，在有執行 Codex 的電腦選取 sessions。頁面在前景時每 5 秒檢查變動，回到分頁也會更新。手機可單次讀取本機檔案，無法直接查看另一台電腦。</p>
     <h3>機器人的動作代表什麼？</h3><p>近期有活動時，機器人會敲鍵盤。螢幕上的驚嘆號指曾請求授權或輸入，暫停圖示提醒你確認近況，打勾表示本輪結束，叉號代表錯誤或中斷。螢幕動畫只用來辨識狀態。單次讀取只呈現當時的紀錄。</p><p>示範會循環播放虛構任務。按「暫停動畫」可讓畫面靜止，已連接的任務仍會更新。這裡只能查看任務，授權或取消都要回到 Codex 操作。</p>
-    <h3>怎麼看進度？</h3><p>每張卡片顯示一個對話的最新一輪。點選任務查看各步驟、事件和時間。百分比為已完成步驟占全部計畫步驟的比例。沒有計畫就顯示「未提供」。</p>
+    <h3>怎麼看進度？</h3><p>每個任務顯示一個對話的最新一輪。點選任務查看各步驟、事件和時間。百分比為已完成步驟占全部計畫步驟的比例。沒有計畫就顯示「未提供」。</p>
     <h3>狀態怎麼判斷？</h3><dl id="key"></dl>
-    <h3>時間與活動圖</h3><p>右上角可依最後活動篩選對話。折線顯示過去 24 小時內，每小時有紀錄的對話數。同一對話在同一小時只算一次。圖表不受下方關鍵字或狀態篩選影響。</p>
+    <h3>時間與活動圖</h3><p>點「篩選」可依最後活動篩選對話。折線顯示過去 24 小時內，每小時有紀錄的對話數。同一對話在同一小時只算一次。圖表不受下方關鍵字或狀態篩選影響。</p>
     <p>耗時依本輪起訖時間計算。待確認及單次讀取的任務，耗時只算到最後紀錄。頁面只呈現紀錄，無法確認電腦程序是否仍在運作。</p>
   </div>
 </dialog>
@@ -707,6 +916,10 @@ async function* walk(dir,cancelled,prefix='',depth=0){
 }
 
 const paths={
+  flow:'M4 12C12 12 8 5 16 5M4 12H16M4 12C12 12 8 19 16 19M5 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M21 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0M21 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M21 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  repeat:'M4 10A8 8 0 1 1 6 18M4 4V10H10',
+  screen:'M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15',
+  shrink:'M9 4V9H3M21 9H15V4M3 15H9V20M15 20V15H21',
   play:'M6 4L19 12L6 20Z',pause:'M6 5H10V19H6ZM14 5H18V19H14Z',
   folder:'M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2H7L4.5 19H19l3-8M3 18l1.5 1',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.2 2.75c-.95.55-1.2 1-1.2 2.25M12 17h.01',
@@ -750,14 +963,14 @@ function projectIcon(r){
 function examples(now){
   // Self-contained fixtures for the explicitly labeled looping demo. Never mixed with files.
   const items=[
-    ['分析近一年市場走勢','Market Lab',0,26,3880,3,'計算每日報酬',['整理歷史行情','排除缺漏日期','彙整成交量','計算每日報酬']],
-    ['製作行動版首頁','Web Studio',1,68,1852,2,'調整手機版面',['建立導覽列','整理頁面結構','調整手機版面','測試互動','確認瀏覽器相容性']],
-    ['同步每日訂單資料','Data Pipeline',2,140,1132,2,'比對資料欄位',['匯入訂單','清理重複資料','比對資料欄位']],
+    ['分析近一年市場走勢','Market Lab',0,26,3880,3,'計算每日報酬',['規劃分析範圍','整理歷史行情','彙整成交量','計算每日報酬']],
+    ['製作行動版首頁','Web Studio',1,68,1852,2,'調整手機版面',['規劃導覽列','整理頁面結構','調整手機版面','測試互動']],
+    ['同步每日訂單資料','Data Pipeline',2,140,1132,2,'比對資料欄位',['規劃資料格式','匯入訂單','比對資料欄位','核對筆數']],
     ['檢查服務部署設定','Cloud Tools',3,566,1949,1,'曾提出授權請求',['讀取設定','驗證環境','檢查服務','建立報告']],
-    ['整理本週研究摘要','Research',5,2640,3569,3,'輸出報告',['收集資料','彙整重點','輸出報告'],'ended'],
-    ['修正登入頁面樣式','Web Studio',1,5089,6861,3,'確認版面',['檢查樣式','修正間距','確認版面'],'ended'],
-    ['整合測試 API 回應','API Tests',4,7551,7917,1,'呼叫測試服務',['檢查測試資料','檢驗回應'],'aborted'],
-    ['建立每月數據圖表','Market Lab',0,10473,13296,4,'匯出圖表',['載入數據','分組彙整','繪圖','匯出圖表'],'ended']
+    ['整理本週研究摘要','Research',5,2640,3569,4,'完成校對',['規劃主題','收集資料','彙整重點','校對報告'],'ended'],
+    ['修正登入頁面樣式','Web Studio',1,5089,6861,4,'確認版面',['檢查樣式','建立元件','修正間距','確認版面'],'ended'],
+    ['整合測試 API 回應','API Tests',4,7551,7917,1,'呼叫測試服務',['規劃測試','建立測試資料','呼叫 API','檢驗回應'],'aborted'],
+    ['建立每月數據圖表','Market Lab',0,10473,13296,4,'匯出圖表',['規劃圖表','分組彙整','繪圖','匯出圖表'],'ended']
   ];
   const bins=[1,1,2,2,1,2,3,1,1,0,0,1,1,0,1,1,2,3,2,3,5,4,4,5];
   return items.map(([name,folder,n,ago,span,done,phase,steps,terminal],index)=>{
@@ -895,7 +1108,7 @@ function setHTML(id,html){
 }
 let mode='loading',rows=[],page=1,order='',lastRead=0,selected=null,visible=[],warning='',savingWarning='',scanCount=0;
 let root=null,remembered=null,cache=new Map(),generation=0,busy=false;
-const pageSize=24;
+let view='sky';
 const sourceNames={
   demo:['示範資料','idle','sample'],live:['已連接','active','pulse'],snapshot:['單次讀取','ended','file'],
   off:['尚未連接','unknown','folder'],loading:['讀取中','idle','timer'],error:['讀取失敗','issues','alert'],auth:['需授權','idle','folder']
@@ -996,14 +1209,19 @@ function render(){
   source();
   const now=modeNow(),days=Number($('days').value),items=rows.filter(r=>inRange(r,days,now));
   stats(items,now,['live','snapshot','demo'].includes(mode));
-  const all=selectRows(items,now,$('filter').value,$('search').value,order,$('board').classList.contains('cards'));
+  const all=selectRows(items,now,$('filter').value,$('search').value,order,view!=='list');
+  const space=view==='sky',pageSize=space?10:24;
   const pages=Math.ceil(all.length/pageSize);
   page=Math.max(1,Math.min(page,pages));
   visible=all.slice((page-1)*pageSize,page*pageSize);
   if($('count').textContent!==String(all.length))$('count').textContent=all.length;
-  show('board',!!all.length);show('empty',!all.length);show('paging',pages>1);
+  show('board',!!all.length&&!space);show('skyView',space);show('empty',!all.length);show('paging',pages>1);
   if(!all.length)empty(items);
-  renderTasks(now);
+  if(!space)renderTasks(now);
+  else if($('tasks').childElementCount)$('tasks').replaceChildren();
+  paintSky(all,now);
+  $('panelBtn').classList.toggle('filtered',!!($('search').value||$('filter').value!=='all'||$('days').value!=='7'));
+  $('seeResults').textContent='查看 '+all.length+' 個任務';
   $('part').textContent='第 '+page+' / '+pages+' 頁';
   $('prev').disabled=page<=1;$('next').disabled=page>=pages;
   setHTML('sort','更新時間'+(order==='desc'?' ↓':order==='asc'?' ↑':icon('sort')));
@@ -1015,7 +1233,7 @@ function render(){
 }
 function bindUI(){
   document.querySelectorAll('i[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
-  bindMotion();
+  bindMotion();bindSky();
   $('key').innerHTML=Object.entries(definitions).map(([k,desc])=>'<dt>'+badge(k)+'</dt><dd>'+desc+'</dd>').join('');
   for(const d of document.querySelectorAll('dialog')){
     d.querySelector('[data-close]').onclick=()=>d.close();
@@ -1023,7 +1241,7 @@ function bindUI(){
   }
   $('detail').onclose=()=>{selected=null;setHTML('detailContent','')};
   $('help').onclick=()=>{$('guide').showModal();$('guide').scrollTop=0};
-  $('tasks').onclick=e=>{
+  $('tasks').onclick=$('skyNodes').onclick=e=>{
     const row=e.target.closest('[data-index]');if(!row)return;
     const r=visible[Number(row.dataset.index)];if(!r)return;
     selected=r.key;detail(r,modeNow());$('detail').showModal();$('detail').scrollTop=0;
@@ -1035,11 +1253,17 @@ function bindUI(){
   $('search').oninput=$('filter').onchange=()=>{page=1;render()};
   $('days').onchange=()=>{page=1;render();if(root)scan()};
   $('sort').onclick=()=>{order=order==='desc'?'asc':order==='asc'?'':'desc';page=1;render()};
-  const changePage=n=>{page+=n;render();$('listTitle').scrollIntoView({block:'start'})};
+  const changePage=n=>{page+=n;render();window.scrollTo(0,0)};
   $('prev').onclick=()=>changePage(-1);$('next').onclick=()=>changePage(1);
-  for(const id of ['listMode','cardMode'])$(id).onclick=()=>{
-    const cards=id==='cardMode';pressed('cardMode',cards);pressed('listMode',!cards);
-    $('board').classList.toggle('cards',cards);$('listTitle').textContent=cards?'任務看板':'任務列表';show('motion',cards);render();
+  for(const id of ['sky','list','card'])$(id+'Mode').onclick=()=>{
+    if(view===id)return;
+    const first=(page-1)*(view==='sky'?10:24);
+    view=id;page=1+Math.floor(first/(view==='sky'?10:24));
+    document.body.classList.toggle('atlas',view==='sky');
+    for(const name of ['sky','list','card'])pressed(name+'Mode',view===name);
+    $('board').classList.toggle('cards',view==='card');
+    $('listTitle').textContent=({sky:'任務星流圖',card:'任務看板',list:'任務列表'})[view];
+    show('motion',view!=='list');render();window.scrollTo(0,0);
   };
   $('chart').onpointerover=e=>chartPoint(e.target);
   $('chart').onpointerdown=e=>chartPoint(e.target);
@@ -1093,7 +1317,7 @@ function demoTick(){
 }
 function tick(){
   if(document.hidden||!['demo','live'].includes(mode))return;
-  if(mode==='demo'&&!$('detail').open&&!$('setup').open&&!$('guide').open)demoTick();
+  if(mode==='demo'&&!$('detail').open&&!$('setup').open&&!$('guide').open&&!$('panel').open)demoTick();
   const now=modeNow(),cards=$('tasks').children;
   for(let i=0;i<visible.length;i++){
     const r=visible[i];if(state(r,now)!=='active')continue;
@@ -1158,6 +1382,417 @@ function bindMotion(){
     $('slideChart').textContent=shown?'收合圖表':'活動圖';
   };
   setInterval(tick,1000);
+}
+
+// A seeded deep sky, atmospheric limb and moving streams, rendered entirely offline.
+function surface(id,w,h,scale=2){
+  const canvas=$(id),dpr=Math.min(scale,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return ctx;
+}
+function randomSequence(seed){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+}
+function glow(ctx,x,y,rx,ry,color,alpha){
+  if(alpha<.001||!rx||!ry)return;
+  ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+  const light=ctx.createRadialGradient(0,0,0,0,0,1);
+  light.addColorStop(0,'rgba('+color+','+alpha+')');
+  light.addColorStop(.22,'rgba('+color+','+alpha*.61+')');
+  light.addColorStop(.60,'rgba('+color+','+alpha*.16+')');
+  light.addColorStop(1,'rgba('+color+',0)');
+  ctx.fillStyle=light;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function star(ctx,x,y,size,alpha,col='95,211,255'){
+  glow(ctx,x,y,15*size,15*size,col,.55*alpha);
+  glow(ctx,x,y,29*size,1.2*size,col,.94*alpha);
+  glow(ctx,x,y,1.4*size,13*size,'179,236,255',.8*alpha);
+  glow(ctx,x,y,4*size,4*size,'212,253,255',alpha);
+  ctx.fillStyle='rgba(252,255,255,'+alpha+')';ctx.beginPath();ctx.arc(x,y,1.22*size,0,Math.PI*2);ctx.fill();
+}
+function paintUniverse(w,h){
+  const c=surface('deepField',w,h,1.6),rnd=randomSequence(191685);
+  const extent=Math.hypot(w,h),rim=x=>h*(.697+.47*(x/w-.507)**2);
+  // Fractal value noise provides dark dust lanes, blue reflection clouds and ice fields.
+  const map=Float32Array.from({length:65536},rnd);
+  function noise(x,y){
+    const ix=Math.floor(x),iy=Math.floor(y);
+    let dx=x-ix,dy=y-iy;
+    dx*=dx*(3-2*dx);dy*=dy*(3-2*dy);
+    const i=(ix+iy*277)&65535,j=(i+277)&65535;
+    return (1-dy)*(map[i]*(1-dx)+map[(i+1)&65535]*dx)+dy*(map[j]*(1-dx)+map[(j+1)&65535]*dx);
+  }
+  function fb(x,y){
+    let s=0,f=.51;
+    for(let k=0;k<7;k++){
+      s+=f*noise(x,y);const u=x*1.78+y*.94;y=y*1.78-x*.94+17;x=u+11;f*=.5;
+    }
+    return s;
+  }
+  const plate=document.createElement('canvas'),aw=plate.width=Math.min(Math.ceil(w),1500),ah=plate.height=Math.min(Math.ceil(h),1050);
+  const context=plate.getContext('2d'),data=context.createImageData(aw,ah),rgb=data.data;
+  for(let y=0;y<ah;y++){
+    const Y=y/ah;
+    for(let x=0;x<aw;x++){
+      const X=x/aw,L=Y-rim(X*w)/h,idx=4*(y*aw+x),grain=(rnd()-.5)*3;
+      let r,g,b;
+      if(L<0){
+        const nx=x/ah*3.7,ny=Y*3.9,cloud=fb(nx+30,ny+10);
+        const d=fb(nx*1.8+cloud*1.9,ny*1.8-cloud*1.7);
+        const dust=Math.pow(Math.max(0,.55*cloud+.62*d-.32),2.5);
+        const band=.18+Math.exp(-Math.pow((Y-.83+X*.63+.13*Math.cos(X*7+1.5)+.55*(cloud-.5))/.22,2))*.82;
+        const mist=(.32+band)*dust*255,shade=.75+.25*Math.sin(Y*4);
+        r=3+mist*.35;g=11*shade+mist*.74;b=28*shade+mist*1.25;
+      }else{
+        const dy=Math.sqrt(L),nx=(X-.51)*9+34,ny=dy*13+9;
+        const blanket=fb(nx+2*noise(nx,ny),ny);
+        const ocean=Math.max(0,fb(nx*3,ny*3+blanket*3)-.42)*Math.exp(-L*13);
+        const clouds=(ocean*130+Math.pow(blanket,4)*55)*Math.exp(-L*6);
+        r=2+clouds*.6;g=7+clouds*.95;b=18+clouds*1.88;
+      }
+      const lim=Math.exp(-Math.abs(L)*47),layer=Math.exp(-Math.abs(L)*230),air=Math.exp(-Math.abs(L)*10);
+      rgb[idx]=r+grain+lim*25+layer*59+air*5;rgb[idx+1]=g+grain+lim*46+layer*66+air*12;
+      rgb[idx+2]=b+grain*1.5+lim*76+layer*74+air*31;rgb[idx+3]=255;
+    }
+  }
+  context.putImageData(data,0,0);c.drawImage(plate,0,0,w,h);
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<w*h/221;i++){
+    const x=rnd()*w,y=rnd()*h;
+    if(y>rim(x)-2)continue;
+    const q=rnd(),size=.18+.75*Math.pow(q,6);
+    c.fillStyle='rgba('+(rnd()<.13?'241,214,181':'159,192,246')+','+(.12+.6*rnd())+')';
+    c.beginPath();c.arc(x,y,size,0,Math.PI*2);c.fill();
+    if(q>.993)star(c,x,y,.24+.43*rnd(),.22+.34*rnd());
+  }
+  for(let i=0;i<w*2;i++){
+    const x=rnd()*w,Y=rnd()**2*h*.21,y=rim(x)+Y;
+    if(noise(x*.023,Y*.047)<.63||rnd()<Y/(h*.28))continue;
+    c.fillStyle='rgba(245,191,118,'+(.04+rnd()*.43)+')';c.fillRect(x,y,.45+rnd()*1.2,.52+rnd()*.5);
+  }
+  const x=w*.694,y=rim(x);
+  glow(c,w*.16,h*.25,extent*.26,h*.44,'17,62,129',.23);
+  glow(c,w*.83,h*.42,extent*.25,h*.55,'53,66,154',.17);
+  glow(c,x,y,.25*w,.11*h,'103,91,154',.46);
+  glow(c,x,y,.138*w,.048*h,'228,78,35',.69);
+  glow(c,x,y,.075*w,.019*h,'246,139,61',.75);
+  glow(c,x,y,.095*w,.003*h,'255,171,118',.92);
+  c.lineWidth=.9;c.strokeStyle='rgba(112,175,251,.58)';
+  c.beginPath();for(let i=0;i<=w;i+=2)c.lineTo(i,rim(i));c.stroke();
+  c.globalCompositeOperation='source-over';
+  const vignette=c.createRadialGradient(w*.51,h*.48,0,w*.51,h*.48,extent*.56);
+  vignette.addColorStop(0,'#01061508');vignette.addColorStop(.7,'#01051519');vignette.addColorStop(1,'#0104129e');
+  c.fillStyle=vignette;c.fillRect(0,0,w,h);sky.sun=[x,y];
+}
+const lerp=(a,b,p)=>a+p*(b-a);
+function yAt(a,b,p){
+  const margin=Math.min(.17,Math.abs(b-a)/1000);
+  const q=Math.max(0,Math.min((p-margin)/(1-margin*2),1));
+  return lerp(a,b,q*q*(3-2*q));
+}
+function drawStream(c,path,time,focus,quiet){
+  const {x,y,X,Y,seed,active,end}=path;
+  const span=X-x;if(span<1)return;
+  const color=focus?'116,228,255':'130,189,246',speed=2.3+(seed%5)*.37;
+  const p=(time/speed+seed*.1783)%1;
+  const stop=end!=null?Math.min(1,(end-x)/span):1;
+  const hot=active&&!quiet,light=focus?.59:hot?.44:.38;
+  const moving=hot||focus&&!quiet;
+  function line(lo,hi,width,alpha,tint,n=0,offset=0){
+    c.beginPath();
+    const steps=Math.max(6,Math.round((hi-lo)*span/6));
+    for(let j=0;j<=steps;j++){
+      const a=lerp(lo,hi,j/steps),u=x+span*a;
+      const variation=n*Math.sin(a*Math.PI)*Math.sin(a*(10+offset)+seed*1.6+time*1.5+offset)*(.5+.5*Math.cos(time+seed));
+      c.lineTo(u,yAt(y,Y,a)+variation);
+    }
+    c.lineWidth=width;c.strokeStyle='rgba('+tint+','+alpha+')';c.stroke();
+  }
+  line(0,1,.94,light*.86,color);
+  if(!hot&&!focus)line(0,1,2.8,.042,color);
+  if(hot||focus){
+    line(0,stop,4.8,.055,color);
+    line(0,stop,1.1,light,color);
+    for(let k=1;k<=(focus?5:2);k++)line(0,stop,.68,focus?.21:.16,color,(k+4)*(sky.mobile?.41:1.13),k*1.37);
+  }
+  if(!moving||stop<.01)return;
+  const m=p*stop;
+  const amp=Math.min(1,Math.sin(p*Math.PI)*3)*(focus?1:.67);
+  line(Math.max(0,m-.32),m,3,.15*amp,color,2,1);
+  line(Math.max(0,m-.13),m,1.1,.85*amp,'192,241,255');
+  star(c,x+m*span,yAt(y,Y,m),focus?1.48:.86,amp);
+  c.fillStyle='rgba(163,228,255,.7)';
+  for(let i=0;i<7;i++){
+    const q=Math.max(0,m-.022*i);
+    c.fillRect(x+q*span,yAt(y,Y,q)+Math.sin(7*i+time*2)*i*.48,1.1,1.1);
+  }
+}
+function openingFrame(t){
+  const {w,h,wave:c}=sky,y=h*.51;
+  c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
+  for(let k=0;k<15;k++){
+    c.beginPath();
+    for(let i=0;i<=w;i+=3){
+      const p=i/w,v=(k-7)/7;
+      const amp=(sky.mobile?21:32)*Math.sin(7*p-t*1.3);
+      const dy=amp*Math.sin(19*p+v*2.7+t)*(.3+.7*Math.abs(v));
+      c.lineTo(i,y+dy);
+    }
+    c.lineWidth=.8;c.setLineDash(k%3?[1.5,2.8]:[]);c.strokeStyle='rgba(143,216,255,'+(.2+.16*Math.sin(k*4+t))+')';c.stroke();
+  }
+  c.setLineDash([]);
+  for(let i=0;i<3;i++){
+    const x=((.11+i*.39+.28*t)%1)*w;
+    star(c,x,y,sky.mobile?1.9:3.1,1);
+    glow(c,x,y,68,24,'41,181,255',.4);
+  }
+}
+
+const sky={w:0,h:0,clock:0,last:0,raf:0,focus:0,hover:null,held:null,rows:[],paths:[],introPlayed:false,opening:0,sig:'',live:false};
+const engines=[
+  {name:'Claude Code',tone:'#ffb17c',small:'Claude'},
+  {name:'Codex',tone:'#55f4ff',small:'Codex'},
+  {name:'Antigravity',tone:'#b9a6ff',small:'Antigravity'}
+];
+// Only the demonstration has three hosts. Connected and imported rows always come from Codex.
+function engineFor(r){
+  if(mode!=='demo')return 1;
+  return [1,0,2,1,0,0,2,1][r.rank]??1;
+}
+function pathsFor(list){
+  const hosts=new Map();
+  for(const [index,r] of list.entries()){
+    const j=engineFor(r);
+    if(!hosts.has(j))hosts.set(j,{j,projects:new Map(),ids:[]});
+    const host=hosts.get(j),key=r.cwd||'Codex';
+    if(!host.projects.has(key))host.projects.set(key,{name:project(r),ids:[]});
+    host.projects.get(key).ids.push(index);host.ids.push(index);
+  }
+  return [...hosts.values()].sort((a,b)=>a.j-b.j);
+}
+function planGroups(r,limit){
+  const n=r.plan.length,count=Math.min(n,limit),groups=[];
+  for(let i=0;i<count;i++){
+    const start=Math.floor(i*n/count),end=Math.floor((i+1)*n/count);
+    const chunk=r.plan.slice(start,end);
+    const kind=chunk.every(s=>s.status==='completed')?'past':chunk.some(s=>s.status==='in_progress')?'now':'next';
+    groups.push({kind,label:chunk.length===1?chunk[0].step:'步驟 '+(start+1)+'–'+end});
+  }
+  return groups;
+}
+function hostSign(j){
+  const shape=j===0?Array.from({length:14},(_,i)=>'<path d="M20 5V14" stroke-width="3.2" transform="rotate('+i*360/14+' 20 20)"/>').join(''):
+    j===1?'<path d="M8 27Q3 22 8 16Q9 8 18 8Q23 5 29 11Q37 14 34 22Q37 30 29 32H13Q9 32 8 27Z"/><path d="M13 16L17 20L13 24M21 24H27"/>':
+    '<path d="M5 31Q10 30 14 16Q20 -1 26 16Q30 29 35 31M10 27Q20 21 30 27M13 32L20 28L27 32"/>';
+  return '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+shape+'</svg>';
+}
+const glyph=(kind)=>kind==='past'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10L8 14 16 6"/></svg>':kind==='issues'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5L15 15M5 15L15 5"/></svg>':'';
+const inkPos=(x,y)=>'left:'+x.toFixed(2)+'px;top:'+y.toFixed(2)+'px;';
+function abbreviation(name){
+  const words=name.split(/[\s_-]+/).filter(Boolean);
+  return (words.length>1?words.slice(0,2).map(w=>Array.from(w)[0]).join(''):Array.from(name).slice(0,2).join('')).toUpperCase();
+}
+function layoutSky(){
+  if(view!=='sky')return;
+  const stage=$('skyView'),w=stage.clientWidth,h=stage.clientHeight;
+  if(!w||!h)return;
+  const compact=w<720,tiny=w<460;
+  const oldFocus=document.activeElement?.closest?.('#skyNodes [data-index]')?.dataset.index;
+  if(w!==sky.w||h!==sky.h){
+    sky.w=w;sky.h=h;sky.mobile=compact;
+    paintUniverse(w,h);sky.ctx=surface('orbits',w,h,1.6);sky.wave=surface('wave',w,h,1.6);
+  }
+  const hosts=pathsFor(visible),now=modeNow(),n=visible.length;
+  const head=compact?32:43,bottom=compact?15:23;
+  const rowSpace=(h-head-bottom)/Math.max(n,1);
+  const hostX=w*(tiny?.096:compact?.088:.071),projX=w*(compact?.284:.213),workerX=w*(compact?.437:.35),outX=w*(compact?.9:.926);
+  const first=w*(compact?.475:.48),last=w*(compact?.766:.797);
+  let html='',slot=0;
+  sky.paths=[];sky.rows=[];
+  if(!n){setHTML('skyNodes','');$('nowLine').textContent='';drawScene();return}
+  const stageNames=mode==='demo'?['Design','Structure','Runtime','Review'].map((s,i)=>[lerp(first,last,i/3),s]):[[(first+last)/2,'Plan  ·  計畫步驟']];
+  const cols=compact?[[hostX,'AI'],[projX,'專案'],[(first+last)/2,'任務與步驟'],[outX,'結果']]:
+    [[hostX,'Host AI'],[projX,'Project'],[workerX,'Tasks'],...stageNames,[outX,'Result']];
+  for(const [x,label] of cols)html+='<span class="axisLabel" style="left:'+x+'px">'+label+'</span>';
+  const position=i=>head+(i+.5)*rowSpace-(compact?2:7);
+  const center=(at,count)=>(position(at)+position(at+count-1))*.5;
+  function pipe(x,y,X,Y,ids,active,end=null){
+    sky.paths.push({x,y,X,Y,seed:sky.paths.length+1,active,end,ids});
+  }
+  function isHot(i){return state(visible[i],now)==='active'&&mode!=='snapshot'}
+  for(const host of hosts){
+    const engine=engines[host.j],hostY=center(slot,host.ids.length);
+    const size=Math.max(30,Math.min(w*.064,74,rowSpace*host.ids.length-40));
+    const count=host.projects.size;
+    html+='<span class="nucleus hostOrb" style="'+inkPos(hostX,hostY)+'--s:'+(compact?tiny?36:46:size)+'px;--tone:'+engine.tone+'">'+hostSign(host.j)+
+      '<span class="nodeName">'+esc(compact?engine.small:engine.name)+'<small>'+count+' 個專案</small></span></span>';
+    for(const p of host.projects.values()){
+      const projectY=center(slot,p.ids.length);
+      const longName=esc(p.name),shortName=esc(abbreviation(p.name));
+      pipe(hostX,hostY,projX,projectY,p.ids,p.ids.some(isHot));
+      html+='<span class="nucleus projectOrb" title="'+longName+'" style="'+inkPos(projX,projectY)+'--tone:'+engine.tone+'"><span class="projectCode">'+shortName+'</span><span class="nodeName">'+longName+'</span></span>';
+      for(const i of p.ids){
+        const r=visible[i],k=state(r,now),progression=progress(r),hot=isHot(i),y=position(slot++),waiting=k==='idle';
+        const steps=planGroups(r,compact?4:w<1020?4:5);
+        const route=steps.map((step,j)=>({...step,x:lerp(first,last,steps.length===1?.5:j/(steps.length-1))}));
+        const running=route.find(s=>s.kind==='now'),current=r.plan.find(s=>s.status==='in_progress');
+        const stop=running?.x??outX;
+        const prompt=(waiting||k==='active')&&/授權|請求輸入/.test(r.phase);
+        const result=prompt?'!':k==='ended'?glyph('past'):k==='aborted'||k==='failed'?glyph('issues'):waiting?'Ⅱ':k==='unknown'?'?':progression.total?progression.percent+'%':'•••';
+        const lineTitle=title(r),action=prompt?r.phase:k==='active'?current?.step||r.phase:waiting&&r.phase?r.phase:labels[k];
+        const keyColor=prompt?'#ffc16f':k==='active'?'#63e9ff':k==='ended'?'#74f1bd':waiting?'#ffc16f':k==='unknown'?'#acbad4':'#ff839d';
+        const yLine=compact?y+7:y;
+        const taskW=(compact?outX-workerX+Math.min(60,w*.195):outX-workerX+w*.145);
+        const left=compact?workerX-Math.min(26,w*.043):workerX-w*.076;
+        const bandH=Math.min(rowSpace-2,compact?90:96);
+        const mid=bandH*.5,workerLabel=esc(lineTitle);
+        pipe(projX,projectY,workerX,yLine,[i],hot);
+        pipe(workerX,yLine,outX,yLine,[i],hot,stop);
+        const desc=workerLabel+' · '+esc(p.name)+' · '+labels[k]+' · '+(progression.total?progression.percent+'%':'未提供進度')+' · '+esc(action);
+        html+='<button class="branch" data-index="'+i+'" aria-haspopup="dialog" title="'+desc+'" aria-label="'+desc+'" style="'+inkPos(left,y-bandH/2)+'width:'+taskW+'px;height:'+bandH+'px;--tone:'+keyColor+'">';
+        if(!compact){
+          html+='<span class="nucleus workerOrb" style="'+inkPos(workerX-left,mid)+'">'+String(slot).padStart(2,'0')+'<span class="nodeName">'+workerLabel+'</span></span>';
+        }else{
+          html+='<span class="smallWorker" style="'+inkPos((first+last)/2-left,mid-14)+'">'+workerLabel+'</span>';
+        }
+        for(const [j,s] of route.entries()){
+          const tone=s.kind==='past'?'#94d6eb':s.kind==='now'?keyColor:'#6b82a9';
+          html+='<span class="planet '+s.kind+'" style="'+inkPos(s.x-left,mid+yLine-y)+'--p:'+tone+'">'+
+            (s.kind==='past'?glyph('past'):s.kind==='now'?'<b></b>':'<em>'+(j+1)+'</em>')+
+            '<span class="stepName">'+esc(s.label)+'</span></span>';
+        }
+        if(!steps.length){
+          html+='<span class="noPlan" style="'+inkPos((first+last)/2-left,mid+yLine-y)+'">'+esc(r.phase||'未提供計畫')+'</span>';
+        }
+        html+='<span class="nucleus resultOrb" style="'+inkPos(outX-left,mid+yLine-y)+'">'+result+
+          '<span class="nodeName">'+(prompt?(/授權/.test(r.phase)?'曾請求授權':'曾請求輸入'):labels[k])+'</span></span></button>';
+        sky.rows.push({i,y:yLine,key:r.key,info:lineTitle+' · '+(action||labels[k]),active:hot,hostX,hostY,projectY,projectX:projX,workerX,stop,k});
+      }
+    }
+  }
+  setHTML('skyNodes',html);
+  if(oldFocus!=null)$('skyNodes').querySelector('[data-index="'+Number(oldFocus)+'"]')?.focus({preventScroll:true});
+  sky.live=mode==='live'||mode==='demo';
+  updateHighlight();drawScene();
+}
+function updateHighlight(){
+  if(!sky.rows.length)return;
+  const active=sky.rows.filter(s=>s.active);
+  const candidates=active.length?active:sky.rows;
+  const chosen=sky.rows.find(s=>s.i===sky.hover)??candidates[(Math.floor(sky.clock/6)+(mode==='demo'&&active.length===3?1:0))%candidates.length];
+  if(!chosen)return;
+  sky.focus=chosen.i;
+  for(const b of $('skyNodes').querySelectorAll('[data-index]'))b.classList.toggle('spot',Number(b.dataset.index)===sky.focus);
+  if($('nowLine').textContent!==chosen.info)$('nowLine').textContent=chosen.info;
+}
+function drawScene(){
+  const {ctx:c,w,h,clock:t}=sky;if(!w||!c||view!=='sky')return;
+  c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
+  const light=.56+.19*Math.sin(t*.78);
+  star(c,sky.sun[0],sky.sun[1],sky.mobile?1.35:2.42,light,'251,169,117');
+  for(let j=0;j<48;j++){
+    const x=w*((j*.2715+.08)%1),y=h*((j*.2071+.08)%.66);
+    star(c,x,y,.19+.14*(j%3),.25+.21*Math.sin(t*(.51+j%3)+j*4.62));
+  }
+  const focus=sky.rows.find(s=>s.i===sky.focus);
+  for(const path of sky.paths){
+    const isFocus=path.ids.includes(sky.focus);
+    drawStream(c,path,t,isFocus,!path.active);
+  }
+  if(focus?.active){
+    const zoom=sky.mobile?.54:1,amp=.6+.18*Math.cos(t*2);
+    glow(c,focus.projectX,focus.projectY,73*zoom,42*zoom,'45,201,255',amp*.41);
+    glow(c,focus.stop,focus.y,69*zoom,38*zoom,'62,222,255',amp*.61);
+    star(c,focus.projectX+(sky.mobile?15:23),focus.projectY,1.65*zoom,amp);
+    star(c,focus.stop-(sky.mobile?5:15),focus.y,1.2*zoom,amp);
+  }
+  if(sky.opening){
+    const age=(performance.now()-sky.opening)/1000;
+    if(age>=2.75||!animate||mode!=='demo')stopIntro();
+    else{
+      $('intro').style.opacity=Math.min(1,(2.75-age)/.7);
+      openingFrame(age);
+    }
+  }
+}
+function stopIntro(){sky.opening=0;$('intro').hidden=true}
+function replayIntro(){
+  if(mode!=='demo'||view!=='sky'||!visible.length)return;
+  if(!animate)motionMode(true);
+  sky.introPlayed=true;sky.opening=performance.now();
+  $('intro').hidden=false;$('intro').style.opacity=1;drawScene();scheduleSky();
+}
+function scheduleSky(){
+  if(sky.raf||!animate||view!=='sky'||document.hidden||!visible.length)return;
+  sky.raf=requestAnimationFrame(frameSky);
+}
+function frameSky(now){
+  sky.raf=0;
+  if(!animate||view!=='sky'||document.hidden||!visible.length){sky.last=0;return}
+  const dt=sky.last?now-sky.last:40;
+  if(dt>=(sky.mobile?38:31)){
+    sky.last=now;
+    const spin=Math.floor(sky.clock/6);
+    if(!$('detail').open&&!$('panel').open&&!$('setup').open&&!$('guide').open){
+      sky.clock+=Math.min(dt,100)/1000;
+      if(spin!==Math.floor(sky.clock/6))updateHighlight();
+      drawScene();
+    }
+  }
+  scheduleSky();
+}
+function paintSky(all,now){
+  const hosts=pathsFor(all),numProject=hosts.reduce((s,h)=>s+h.projects.size,0);
+  const quantities='<b>'+hosts.length+'</b> AI <i></i> <b>'+numProject+'</b> 專案 <i></i> <b>'+all.length+'</b> 任務';
+  setHTML('totals',quantities);
+  $('introCount').textContent=numProject+' PROJECTS　 /　 '+all.length+' TASKS';
+  show('replay',mode==='demo'&&view==='sky'&&!!all.length);
+  if(view!=='sky'||mode!=='demo'||!all.length)stopIntro();
+  if(view!=='sky'){
+    sky.hover=null;
+    $('nowLine').textContent='Codex 任務監控中心';
+    sky.sig='';sky.rows=[];sky.paths=[];setHTML('skyNodes','');return;
+  }
+  const sig=JSON.stringify([mode,page,visible.map(r=>[r.key,r.cwd,title(r),r.phase,state(r,now),r.plan])]);
+  if(sig!==sky.sig){
+    if(!all.length||!sky.rows.some(item=>item.i===sky.hover&&visible[item.i]?.key===item.key))sky.hover=null;
+    sky.sig=sig;
+    $('skyView').style.setProperty('--lanes',String(Math.max(visible.length,1)));
+    layoutSky();
+  }
+  if(mode==='demo'&&!sky.introPlayed&&animate&&visible.length)replayIntro();
+  scheduleSky();
+}
+function bindSky(){
+  $('panelBtn').onclick=()=>{$('panel').showModal();$('panel').scrollTop=0};
+  $('clearAll').onclick=()=>{clearFilters();$('days').value='7';render();if(root)scan()};
+  $('seeResults').onclick=()=>$('panel').close();
+  $('panel').onkeydown=e=>{if(e.key==='Enter'&&e.target===$('search'))$('panel').close()};
+  const hover=e=>{
+    const branch=e.target.closest('[data-index]');
+    const i=branch?Number(branch.dataset.index):null;
+    if(i!==sky.hover){sky.hover=i;updateHighlight();drawScene()}
+  };
+  const leave=()=>{sky.hover=null;updateHighlight();drawScene()};
+  $('skyNodes').onpointerover=hover;$('skyNodes').onfocusin=hover;
+  $('skyNodes').onpointerleave=leave;$('skyNodes').onfocusout=leave;
+  $('intro').onclick=stopIntro;$('replay').onclick=replayIntro;
+  $('motion').addEventListener('click',()=>{if(!animate)stopIntro();else scheduleSky()});
+  if(!document.fullscreenEnabled)$('screen').hidden=true;
+  $('screen').onclick=async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+    catch{$('screen').hidden=true}
+  };
+  document.addEventListener('fullscreenchange',()=>{
+    const full=!!document.fullscreenElement;
+    setHTML('screen',icon(full?'shrink':'screen'));
+    $('screen').title=full?'離開全螢幕':'全螢幕';$('screen').setAttribute('aria-label',$('screen').title);
+  });
+  const observer=new ResizeObserver(()=>{if(view==='sky')layoutSky()});
+  observer.observe($('skyView'));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSky()});
 }
 
 // Reuse the directory permission selected in the earlier version, if present.
